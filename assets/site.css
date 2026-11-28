@@ -617,6 +617,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .js .ds__url { opacity: 0; transform: scale(.96); transition: opacity .6s 1.5s, transform .8s var(--ease) 1.5s; }
 .js .tile.is-in .ds__url { opacity: 1; transform: none; }
 
+/* Animações infinitas ficam paradas enquanto a seção está fora da tela (classe posta pelo app.js) */
+.is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }
+
 /* ---------- Portfólio horizontal ---------- */
 .works { position: relative; padding-block: clamp(96px, 12vw, 160px); background: var(--bg); }
 .works__track { display: grid; gap: 28px; padding-inline: var(--gutter); max-width: 1320px; margin-inline: auto; }

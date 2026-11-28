@@ -73,6 +73,16 @@
     $$('.rv, [data-split], .tile').forEach(el => el.classList.add('is-in'));
   }
 
+  /* ---------- Pausa animações infinitas fora da tela ----------
+     Os loops de CSS (ticker, demos, letreiros) continuavam rodando mesmo fora da tela,
+     ocupando a thread principal em todo quadro e fazendo o carrossel engasgar. */
+  if ('IntersectionObserver' in window) {
+    const offIO = new IntersectionObserver(entries => {
+      entries.forEach(e => e.target.classList.toggle('is-off', !e.isIntersecting));
+    }, { rootMargin: '120px 0px' });
+    $$('main > section, .ticker, .proj, footer').forEach(el => offIO.observe(el));
+  }
+
   /* ---------- Cabeçalho e menu ---------- */
   const header = $('#site-header');
   const toggle = $('#menu-toggle');
@@ -355,12 +365,32 @@
     const want = pinMQ.matches && !reduced;
     works.classList.toggle('is-pinned', want);
     pinOn = want;
-    if (!want) { works.style.height = ''; track.style.transform = ''; return; }
+    if (!want) { works.style.height = ''; track.style.transform = ''; bindWorksTimeline(); return; }
     maxX = Math.max(0, track.scrollWidth - vw);
     works.style.height = (maxX + vh) + 'px';
+    bindWorksTimeline();
+  }
+  // Onde o navegador suporta (Chrome, Edge, Safari 26+), o deslocamento horizontal vira uma
+  // animação ligada à rolagem, executada pelo compositor: anda junto com a rolagem nativa,
+  // sem depender do JavaScript a cada quadro. Nos demais, segue o cálculo em updateWorks().
+  let worksAnims = [];
+  function bindWorksTimeline() {
+    worksAnims.forEach(a => a.cancel());
+    worksAnims = [];
+    if (!pinOn || typeof ViewTimeline !== 'function') return;
+    try {
+      const timeline = new ViewTimeline({ subject: works, axis: 'block', inset: '0px' });
+      const opts = { timeline, fill: 'both', easing: 'linear', rangeStart: 'contain 0%', rangeEnd: 'contain 100%' };
+      track.style.transform = '';
+      worksAnims.push(track.animate([{ transform: 'translate3d(0, 0, 0)' }, { transform: `translate3d(${-maxX}px, 0, 0)` }], opts));
+      if (worksBar) { worksBar.style.transform = ''; worksAnims.push(worksBar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], opts)); }
+    } catch (err) {
+      worksAnims.forEach(a => a.cancel());
+      worksAnims = [];
+    }
   }
   function updateWorks() {
-    if (!pinOn) return;
+    if (!pinOn || worksAnims.length) return;
     const r = works.getBoundingClientRect();
     const p = clamp(-r.top / Math.max(1, works.offsetHeight - vh));
     track.style.transform = `translate3d(${-p * maxX}px, 0, 0)`;
@@ -409,7 +439,7 @@
   const ticker = $('#ticker');
   let skew = 0, skewRaf = 0;
   function kickTicker(dy) {
-    if (!ticker || reduced) return;
+    if (!ticker || reduced || ticker.parentElement.classList.contains('is-off')) return;
     skew = clamp(skew + dy * -0.04, -7, 7);
     if (!skewRaf) skewRaf = requestAnimationFrame(decay);
   }
@@ -436,6 +466,9 @@
   function onScroll() {
     const y = window.scrollY;
     const dy = y - lastY;
+    // Lê as posições antes de mexer em classes e estilos (evita recalcular layout no meio do quadro).
+    let current = null;
+    navTargets.forEach((t, i) => { if (t.getBoundingClientRect().top < vh * 0.4) current = i; });
     header.classList.toggle('is-scrolled', y > 20);
     if (!menuOpen && !header.contains(document.activeElement)) {
       if (dy > 4 && y > 500) header.classList.add('is-hidden');
@@ -444,8 +477,6 @@
     const max = document.documentElement.scrollHeight - vh;
     if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     if (dock) dock.classList.toggle('is-visible', y > vh * 0.8 && !contactVisible && !menuOpen);
-    let current = null;
-    navTargets.forEach((t, i) => { if (t.getBoundingClientRect().top < vh * 0.4) current = i; });
     navLinks.forEach((a, i) => a.classList.toggle('is-active', i === current));
     kickTicker(dy);
     updateManifesto();
