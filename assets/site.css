@@ -619,6 +619,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Animações infinitas ficam paradas enquanto a seção está fora da tela (classe posta pelo app.js) */
 .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }
+/* Com um modal (ou o menu) aberto, a página por trás fica parada */
+.no-scroll main > section *, .no-scroll main > section *::before, .no-scroll main > section *::after,
+.no-scroll .ticker *, .no-scroll footer * { animation-play-state: paused !important; }
 
 /* ---------- Portfólio horizontal ---------- */
 .works { position: relative; padding-block: clamp(96px, 12vw, 160px); background: var(--bg); }
@@ -761,12 +764,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Modal ---------- */
 .modal {
   position: fixed; inset: 0; z-index: 180; display: flex; align-items: center; justify-content: center; padding: 16px;
-  background: rgba(4, 4, 8, .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .4s, visibility 0s .4s;
+  /* Sem backdrop-filter: o desfoque da tela inteira era refeito a cada quadro de rolagem e travava o modal. */
+  background: rgba(4, 4, 8, .92);
+  overflow-y: auto; overscroll-behavior: contain; visibility: hidden; opacity: 0; transition: opacity .4s, visibility 0s .4s;
 }
 .modal.is-open { visibility: visible; opacity: 1; transition: opacity .4s, visibility 0s; }
 .modal__dialog {
-  position: relative; width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto;
+  position: relative; width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain;
   padding: 28px 20px; border: 1px solid var(--line-2); border-radius: var(--r-lg);
   background: linear-gradient(180deg, rgba(139, 61, 255, .08), transparent 40%), var(--surface);
   transform: translateY(30px) scale(.97); transition: transform .6s var(--ease);
@@ -995,7 +999,7 @@ a.channel:hover > b { color: var(--lilac); transform: translate(3px, -3px); }
 .chooser__intro { margin-top: 10px; max-width: 64ch; }
 .chooser { display: grid; gap: 20px; margin-top: 26px; }
 @media (min-width: 820px) { .chooser { grid-template-columns: 1fr 1fr; } }
-.choice { display: grid; align-content: start; gap: 18px; padding: 16px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: rgba(255, 255, 255, .02); transition: border-color .3s, transform .5s var(--ease); }
+.choice { display: grid; align-content: start; gap: 18px; padding: 16px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: rgba(255, 255, 255, .02); transition: border-color .3s, transform .5s var(--ease); will-change: transform; }
 .choice:hover { border-color: var(--violet-line); transform: translateY(-3px); }
 .choice__body { display: grid; gap: 10px; padding: 0 4px 4px; }
 .choice__k { font: 500 .68rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--lilac); }
