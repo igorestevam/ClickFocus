@@ -771,6 +771,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .modal.is-open { visibility: visible; opacity: 1; transition: opacity .4s, visibility 0s; }
 .modal__dialog {
   position: relative; width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain;
+  /* Força a rolagem do modal a ser composta pela GPU. Em telas com escala de 125% o Chrome
+     redesenhava todo o conteúdo do modal a cada quadro de rolagem. */
+  will-change: scroll-position;
   padding: 28px 20px; border: 1px solid var(--line-2); border-radius: var(--r-lg);
   background: linear-gradient(180deg, rgba(139, 61, 255, .08), transparent 40%), var(--surface);
   transform: translateY(30px) scale(.97); transition: transform .6s var(--ease);
