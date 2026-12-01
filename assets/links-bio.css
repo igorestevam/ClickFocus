@@ -63,7 +63,9 @@ a:focus-visible { outline: 3px solid #C29CFF; outline-offset: 4px; }
 .links-button--primary:hover { background: linear-gradient(100deg, #944CFA, #9B54FF); }
 .links-button__icon { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; }
 .links-button__icon svg { width: 24px; height: 24px; }
-.links-button__arrow { font-size: 17px; opacity: .85; }
+.links-button__arrow { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; opacity: .8; transition: transform .2s ease, opacity .2s ease; }
+.links-button__arrow svg { width: 18px; height: 18px; }
+.links-button:hover .links-button__arrow { opacity: 1; transform: translate(2px, -2px); }
 .links-help { margin: 24px 12px 0; text-align: center; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .links-hours { display: flex; justify-content: center; align-items: baseline; gap: 9px; padding: 14px 0 0; color: var(--muted); }
 .links-hours__dot { flex: 0 0 auto; height: 7px; width: 7px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 12px var(--purple); }
