@@ -14,7 +14,7 @@
   burger.addEventListener('click', () => setMenu(menu.hidden));
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-  /* Diálogos (lightbox e aviso de demonstração) */
+  /* Diálogos (lightbox) */
   let openDlg = null;
   let lastFocus = null;
   const show = (dlg, from) => {
@@ -45,11 +45,10 @@
     }
   });
 
-  /* "Abre o WhatsApp": nesta demonstração mostra a mensagem que seria enviada */
-  const demo = $('#demo');
-  const openWhats = (msg, from) => {
-    $('#demo-msg').textContent = msg;
-    show(demo, from);
+  /* Abre o WhatsApp com a mensagem pronta */
+  const WHATSAPP = '5527992249680';
+  const openWhats = (msg) => {
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   };
 
   /* Filtro da galeria */
