@@ -1033,3 +1033,25 @@ a.channel:hover > b { color: var(--lilac); transform: translate(3px, -3px); }
 .chooser__ctas .btn { max-width: 100%; height: auto; min-height: var(--bh, 52px); padding-block: 14px; white-space: normal; text-align: center; line-height: 1.3; }
 @media (max-width: 560px) { .chooser__ctas .btn { width: 100%; padding-inline: 20px; font-size: .95rem; } }
 .modal__dialog--wide > .proj__tag { padding-right: 52px; }
+
+/* ---------- Mosco Torrefação ---------- */
+.proj--mosco { --p-bg: #2A1810; --p-fg: #F4ECDF; --p-muted: rgba(244, 236, 223, .66); --p-ac: #D9A36A; --p-line: rgba(217, 163, 106, .3); box-shadow: inset 0 0 0 1px rgba(217, 163, 106, .2); }
+.proj--mosco .proj__title { font-family: 'Fraunces', Georgia, serif; font-weight: 500; letter-spacing: -.03em; }
+.proj--mosco .btn--solid { background: #D9A36A; color: #2A1810; }
+.shot--mosco { background: #2A1810; color: #FBF4E8; font-family: Georgia, 'Times New Roman', serif; }
+.shot--mosco .shot__nav { font-family: var(--f-display); position: relative; z-index: 2; }
+.shot--mosco .shot__nav b { font-family: Georgia, serif; font-size: 2.6cqw; letter-spacing: .02em; text-transform: none; font-weight: 400; }
+.shot--mosco .shot__copy { position: relative; z-index: 2; padding: 4cqw 5cqw 0; max-width: 52cqw; }
+.shot--mosco .shot__k { color: #F6D49C; font-family: var(--f-display); }
+.shot--mosco .shot__h { font-size: 6.4cqw; font-weight: 400; line-height: .98; }
+.shot--mosco .shot__h em { font-style: italic; color: #F6D49C; }
+.shot--mosco .shot__cta { background: #FBF4E8; color: #3B2116; font-family: var(--f-display); text-transform: none; letter-spacing: .02em; }
+.shot--mosco .shot__wipe { position: absolute; left: 62%; top: 54%; width: 120cqw; aspect-ratio: 1; border-radius: 50%; background: #8A5A36; transform: translate(-50%, -50%) scale(.62); z-index: 0; }
+.shot--mosco .shot__bag { position: absolute; z-index: 1; right: 12cqw; top: 15cqw; width: 18cqw; aspect-ratio: 300 / 460; display: grid; align-content: start; justify-items: center; gap: 1.2cqw; padding-top: 7cqw;
+  background: linear-gradient(90deg, rgba(0,0,0,.18), transparent 30% 70%, rgba(0,0,0,.2)), #CC9D6B; border-radius: 1cqw 1cqw .6cqw .6cqw; box-shadow: 0 3cqw 4cqw -1.4cqw rgba(10, 5, 2, .55); transform: rotate(-4deg); }
+.shot--mosco .shot__bag::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3.4cqw; background: repeating-linear-gradient(90deg, rgba(0,0,0,.15) 0 .5cqw, transparent .5cqw 1cqw); border-radius: 1cqw 1cqw 0 0; }
+.shot--mosco .shot__bag b { font: 400 2.2cqw/1 Georgia, serif; letter-spacing: .2em; color: #3B2116; }
+.shot--mosco .shot__bag i { width: 80%; padding: 1.6cqw 0; background: #3B2116; color: #F4ECDF; font: italic 1.6cqw/1.15 Georgia, serif; text-align: center; }
+.shot--mosco .shot__blends { position: absolute; left: 5cqw; bottom: 4.5cqw; z-index: 2; display: flex; gap: 1.6cqw; }
+.shot--mosco .shot__blends i { width: 3cqw; height: 3cqw; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 .25cqw rgba(251, 244, 232, .35); }
+.shot--mosco .shot__blends i.on { box-shadow: 0 0 0 .3cqw #FBF4E8; }
