@@ -267,8 +267,41 @@
     });
   }
 
+
+  /* Depoimentos: carrossel 01 / 03 */
+  const tCards = $$('.tst__card');
+  if (tCards.length) {
+    let ti = 0, tTimer;
+    const tShow = n => {
+      ti = (n + tCards.length) % tCards.length;
+      tCards.forEach((c, k) => c.classList.toggle('is-on', k === ti));
+      $('#tst-i').textContent = String(ti + 1).padStart(2, '0');
+    };
+    const tAuto = () => { clearInterval(tTimer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) tTimer = setInterval(() => tShow(ti + 1), 7000); };
+    $$('[data-tgo]').forEach(b => b.addEventListener('click', () => { tShow(ti + +b.dataset.tgo); tAuto(); }));
+    tAuto();
+  }
+
+  /* Números: contagem ao aparecer (o valor final já está no HTML) */
+  const counters = $$('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fmt = (v, d) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const cio = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target, end = +el.dataset.count, d = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1400;
+      cio.unobserve(el);
+      const tick = t => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = fmt(end * e, d);
+        if (k < 1) requestAnimationFrame(tick); else el.textContent = fmt(end, d);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: .4 });
+    counters.forEach(c => cio.observe(c));
+  }
+
   /* Revelação suave ao rolar */
-  const targets = $$('.head, .work, .perk, .step, .versus__col, .quote__form, details');
+  const targets = $$('.head, .work, .perk, .step, .versus__col, .quote__form, details, .stat, .tst');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     targets.forEach(t => t.classList.add('rv'));
     const io = new IntersectionObserver(es => es.forEach(en => {
