@@ -199,9 +199,11 @@ details p { padding: 0 40px 22px 0; color: var(--mute); }
 .footer__note { margin-left: auto; }
 
 /* WhatsApp flutuante */
-.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 45; display: inline-flex; align-items: center; gap: 10px; height: 58px; padding: 0 22px 0 18px; border-radius: 999px; background: var(--wa); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 16px 36px -12px rgba(0, 0, 0, .45); transition: transform .25s var(--ease), background .2s; }
-.wa-float i { font-size: 28px; }
-.wa-float:hover { background: var(--wa-2); transform: translateY(-2px); }
+.wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 45; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); color: #fff; text-decoration: none; box-shadow: 0 14px 30px -10px rgba(0, 0, 0, .5); transition: transform .25s var(--ease), background .2s; }
+.wa-float i { font-size: 30px; }
+.wa-float span { position: absolute; right: calc(100% + 12px); top: 50%; transform: translate(6px, -50%); padding: 8px 12px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease); }
+.wa-float:hover { background: var(--wa-2); transform: scale(1.06); }
+.wa-float:hover span, .wa-float:focus-visible span { opacity: 1; transform: translate(0, -50%); }
 
 /* Lightbox e aviso */
 .lb, .demo { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 18px; background: rgba(10, 10, 10, .78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade .3s var(--ease); }
@@ -251,7 +253,8 @@ details p { padding: 0 40px 22px 0; color: var(--mute); }
   .perks, .steps, .versus, .row { grid-template-columns: 1fr; }
   .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -18px; padding: 0 18px 4px; scrollbar-width: none; }
   .chip { flex: none; }
-  .wa-float { left: 14px; right: 14px; bottom: 14px; justify-content: center; }
+  .wa-float { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+  .wa-float span { display: none; }
   .footer__note { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

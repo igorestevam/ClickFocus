@@ -146,7 +146,6 @@
     const acab = $('#acab');
     const src = (kind, k) => 'assets/acabamentos/' + (kind === 'puxador' ? 'puxador-latao' : kind + '-' + k) + '.webp';
     let cur = 0;
-    let busy = false;
 
     // pré-carrega as peças de todos os acabamentos para a troca não piscar
     FIN.forEach(f => ['amostra', 'ripa'].forEach(kind => { const i = new Image(); i.src = src(kind, f.k); }));
@@ -183,50 +182,53 @@
       else hint.hidden = true;
     };
 
+    // camada de cima: cópia da cena que recebe o acabamento novo e aparece por cima com um fade
+    const frame = document.createElement('div');
+    frame.className = 'fx__frame';
+    scene.parentNode.insertBefore(frame, scene);
+    frame.appendChild(scene);
+    const next = scene.cloneNode(true);
+    next.removeAttribute('id'); next.removeAttribute('role'); next.removeAttribute('aria-labelledby');
+    next.setAttribute('aria-hidden', 'true');
+    next.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    next.querySelectorAll('title').forEach(el => el.remove());
+    next.classList.add('fx__scene--next');
+    frame.appendChild(next);
+    const nextPanels = $$('.fx-pn', next);
+    let shown = FIN[0].k;
+    let tl = null;
+
     const go = (to, dir) => {
       const n = (to + FIN.length) % FIN.length;
-      if (n === cur || busy) return;
+      if (n === cur) return;
       dir = dir || (n > cur ? 1 : -1);
       const f = FIN[n];
       cur = n;
       if (acab) { acab.value = f.name; acab.dispatchEvent(new Event('change', { bubbles: true })); }
       hideHint();
       setText(f, n);
+      setVars(f.c); // cores mudam por transição de CSS (@property), sem trabalho de JS a cada quadro
 
       if (!G) {
-        setVars(f.c); panels.forEach(p => paint(p, f.k));
+        panels.forEach(p => paint(p, f.k)); shown = f.k;
         word.textContent = f.word; nameEl.textContent = f.name;
         parts.forEach(p => { p.src = src(p.dataset.kind, f.k); });
         return;
       }
-      busy = true;
-      floats.forEach(t => t.kill());
-      const tl = G.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: () => { busy = false; startFloat(); } });
-      // o universo inteiro muda junto: fundo, texto, parede, piso e puxadores
-      const vars = { duration: .9 };
-      Object.keys(f.c).forEach(k => { vars['--fx-' + k] = f.c[k]; });
-      tl.to(fx, vars, 0);
-      // palavra gigante e nome deslizam na direção do gesto
-      tl.to([word, nameEl], { xPercent: -24 * dir, autoAlpha: 0, duration: .35, ease: 'power2.in' }, 0)
-        .add(() => { word.textContent = f.word; nameEl.textContent = f.name; })
-        .fromTo([word, nameEl], { xPercent: 24 * dir }, { xPercent: 0, autoAlpha: 1, duration: .6, ease: 'power3.out', stagger: .05 });
-      // portas giram uma a uma, em onda, no sentido do arraste
-      const order = doors.slice().sort((a, b) => (a.getBBox().x - b.getBBox().x) * dir);
-      order.forEach((d, i) => {
-        const pn = $$('.fx-pn', d);
-        const t0 = .05 + i * .045;
-        tl.to(d, { scaleX: 0, duration: .22, ease: 'power2.in' }, t0)
-          .add(() => pn.forEach(p => paint(p, f.k)), t0 + .22)
-          .to(d, { scaleX: 1, duration: .32, ease: 'power2.out' }, t0 + .22);
-      });
-      // peças flutuantes saem por um lado e as novas entram pelo outro
-      parts.forEach((p, i) => {
-        const r = baseRot[i];
-        const t0 = i * .04;
-        tl.to(p, { x: -220 * dir, y: (i % 2 ? -40 : 40), rotation: r - 60 * dir, autoAlpha: 0, duration: .45, ease: 'power2.in' }, t0)
-          .add(() => { p.src = src(p.dataset.kind, f.k); }, t0 + .45)
-          .fromTo(p, { x: 220 * dir, y: (i % 2 ? 40 : -40), rotation: r + 60 * dir }, { x: 0, y: 0, rotation: r, autoAlpha: 1, duration: .8, ease: 'back.out(1.4)' }, t0 + .45);
-      });
+      // se o usuário trocar no meio da animação, fecha a anterior na hora e segue
+      if (tl) tl.kill();
+      panels.forEach(p => paint(p, shown));
+      nextPanels.forEach(p => paint(p, f.k));
+      G.set(next, { opacity: 0 });
+
+      tl = G.timeline({ onComplete: () => { panels.forEach(p => paint(p, f.k)); shown = f.k; G.set(next, { opacity: 0 }); tl = null; } });
+      tl.to(next, { opacity: 1, duration: .6, ease: 'power2.inOut' }, 0)
+        .to([word, nameEl], { x: -14 * dir, autoAlpha: 0, duration: .2, ease: 'power1.in', overwrite: 'auto' }, 0)
+        .add(() => { word.textContent = f.word; nameEl.textContent = f.name; }, .2)
+        .fromTo([word, nameEl], { x: 14 * dir }, { x: 0, autoAlpha: 1, duration: .45, ease: 'power2.out' }, .2)
+        .to(parts, { autoAlpha: 0, duration: .2, ease: 'power1.in' }, 0)
+        .add(() => parts.forEach(p => { p.src = src(p.dataset.kind, f.k); }), .2)
+        .to(parts, { autoAlpha: 1, duration: .4, ease: 'power1.out', stagger: .04 }, .22);
     };
 
     sws.forEach(s => s.addEventListener('click', () => go(+s.dataset.i)));
@@ -251,12 +253,12 @@
         horiz = Math.abs(dx) > Math.abs(dy);
         if (horiz) { try { stage.setPointerCapture(pid); } catch (_) {} stage.classList.add('is-drag'); }
       }
-      if (horiz && G) G.set(scene, { x: dx * .18 });
+      if (horiz && G) G.set(frame, { x: dx * .18 });
     });
     const end = e => {
       if (x0 === null || e.pointerId !== pid) return;
       const was = horiz; x0 = null; stage.classList.remove('is-drag');
-      if (G) G.to(scene, { x: 0, duration: .5, ease: 'power3.out' });
+      if (G) G.to(frame, { x: 0, duration: .5, ease: 'power3.out' });
       if (was && Math.abs(dx) > 50) { const d = dx < 0 ? 1 : -1; go(cur + d, d); }
     };
     stage.addEventListener('pointerup', end);
