@@ -146,6 +146,7 @@
     const acab = $('#acab');
     const src = (kind, k) => 'assets/acabamentos/' + (kind === 'puxador' ? 'puxador-latao' : kind + '-' + k) + '.webp';
     let cur = 0;
+    let busy = false;
 
     // pré-carrega as peças de todos os acabamentos para a troca não piscar
     FIN.forEach(f => ['amostra', 'ripa'].forEach(kind => { const i = new Image(); i.src = src(kind, f.k); }));
@@ -182,53 +183,108 @@
       else hint.hidden = true;
     };
 
-    // camada de cima: cópia da cena que recebe o acabamento novo e aparece por cima com um fade
+    // ---- Camadas para animar só com a GPU (fluido no celular) ----
+    // As portas saem do SVG e viram <div>s com a textura de fundo: girar uma div é só
+    // compor uma camada pronta, enquanto girar um <g> do SVG redesenha a cena inteira
+    // com as texturas a cada quadro.
     const frame = document.createElement('div');
     frame.className = 'fx__frame';
     scene.parentNode.insertBefore(frame, scene);
     frame.appendChild(scene);
-    const next = scene.cloneNode(true);
-    next.removeAttribute('id'); next.removeAttribute('role'); next.removeAttribute('aria-labelledby');
-    next.setAttribute('aria-hidden', 'true');
-    next.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-    next.querySelectorAll('title').forEach(el => el.remove());
-    next.classList.add('fx__scene--next');
-    frame.appendChild(next);
-    const nextPanels = $$('.fx-pn', next);
-    let shown = FIN[0].k;
-    let tl = null;
+    const layer = document.createElement('div');
+    layer.className = 'fx__doors';
+    layer.setAttribute('aria-hidden', 'true');
+    frame.appendChild(layer);
+    const num = (el, a) => +el.getAttribute(a);
+    const pct = (v, total) => (v / total * 100) + '%';
+    const hDoors = doors.map(g => {
+      const rects = Array.from(g.querySelectorAll('rect'));
+      const b = rects[0];
+      const X = num(b, 'x'), Y = num(b, 'y'), W = num(b, 'width'), H = num(b, 'height');
+      const d = document.createElement('div');
+      d.className = 'fx__door';
+      Object.assign(d.style, { left: pct(X, 800), top: pct(Y, 600), width: pct(W, 800), height: pct(H, 600) });
+      d.dataset.x = X;
+      rects.forEach(r => {
+        const x = num(r, 'x'), y = num(r, 'y'), w = num(r, 'width'), h = num(r, 'height');
+        const c = document.createElement('i');
+        const cls = r.getAttribute('class') || '';
+        Object.assign(c.style, { left: pct(x - X, W), top: pct(y - Y, H), width: pct(w, W), height: pct(h, H) });
+        if (cls.includes('fx-pn')) { c.className = 'fx__tex'; c.style.setProperty('--x', x); c.style.setProperty('--y', y); }
+        else if (cls.includes('fx-sh')) c.className = 'fx__sh';
+        else if (cls.includes('fx-hd')) c.className = 'fx__hd';
+        else if (cls.includes('fx-cava')) c.className = 'fx__cava';
+        else { c.style.background = r.getAttribute('fill') || 'transparent'; c.style.opacity = r.getAttribute('fill-opacity') || 1; }
+        d.appendChild(c);
+      });
+      layer.appendChild(d);
+      g.remove();
+      return d;
+    });
+    // objetos do nicho ficam por cima das portas, numa segunda camada de SVG
+    const deco = scene.querySelector(':scope > g[aria-hidden="true"]');
+    if (deco) {
+      const top = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      top.setAttribute('viewBox', '0 0 800 600');
+      top.setAttribute('class', 'fx__top');
+      top.setAttribute('aria-hidden', 'true');
+      top.appendChild(deco);
+      frame.appendChild(top);
+    }
+    const tex = k => 'url(assets/acabamentos/textura-' + k + '.webp)';
+    const paintDoor = (d, k) => d.style.setProperty('--tx', tex(k));
+    hDoors.forEach(d => paintDoor(d, FIN[0].k));
+    // fundo da seção: uma camada com a cor nova aparece por cima (só opacidade)
+    const bgNext = document.createElement('div');
+    bgNext.className = 'fx__bgnext';
+    bgNext.setAttribute('aria-hidden', 'true');
+    fx.insertBefore(bgNext, fx.firstChild);
+    const setColors = c => Object.keys(c).forEach(n => { if (n !== 'bg') fx.style.setProperty('--fx-' + n, c[n]); });
 
     const go = (to, dir) => {
       const n = (to + FIN.length) % FIN.length;
-      if (n === cur) return;
+      if (n === cur || busy) return;
       dir = dir || (n > cur ? 1 : -1);
       const f = FIN[n];
       cur = n;
       if (acab) { acab.value = f.name; acab.dispatchEvent(new Event('change', { bubbles: true })); }
       hideHint();
       setText(f, n);
-      setVars(f.c); // cores mudam por transição de CSS (@property), sem trabalho de JS a cada quadro
 
       if (!G) {
-        panels.forEach(p => paint(p, f.k)); shown = f.k;
+        setVars(f.c); hDoors.forEach(d => paintDoor(d, f.k));
         word.textContent = f.word; nameEl.textContent = f.name;
         parts.forEach(p => { p.src = src(p.dataset.kind, f.k); });
         return;
       }
-      // se o usuário trocar no meio da animação, fecha a anterior na hora e segue
-      if (tl) tl.kill();
-      panels.forEach(p => paint(p, shown));
-      nextPanels.forEach(p => paint(p, f.k));
-      G.set(next, { opacity: 0 });
-
-      tl = G.timeline({ onComplete: () => { panels.forEach(p => paint(p, f.k)); shown = f.k; G.set(next, { opacity: 0 }); tl = null; } });
-      tl.to(next, { opacity: 1, duration: .6, ease: 'power2.inOut' }, 0)
-        .to([word, nameEl], { x: -14 * dir, autoAlpha: 0, duration: .2, ease: 'power1.in', overwrite: 'auto' }, 0)
-        .add(() => { word.textContent = f.word; nameEl.textContent = f.name; }, .2)
-        .fromTo([word, nameEl], { x: 14 * dir }, { x: 0, autoAlpha: 1, duration: .45, ease: 'power2.out' }, .2)
-        .to(parts, { autoAlpha: 0, duration: .2, ease: 'power1.in' }, 0)
-        .add(() => parts.forEach(p => { p.src = src(p.dataset.kind, f.k); }), .2)
-        .to(parts, { autoAlpha: 1, duration: .4, ease: 'power1.out', stagger: .04 }, .22);
+      busy = true;
+      floats.forEach(t => t.kill());
+      const tl = G.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: () => { busy = false; startFloat(); } });
+      // o universo inteiro muda junto: fundo (camada por cima), texto, parede, piso e puxadores (transição de CSS)
+      setColors(f.c);
+      bgNext.style.backgroundColor = f.c.bg;
+      tl.fromTo(bgNext, { opacity: 0 }, { opacity: 1, duration: .9 }, 0)
+        .add(() => { fx.style.setProperty('--fx-bg', f.c.bg); G.set(bgNext, { opacity: 0 }); }, .9);
+      // palavra gigante e nome deslizam na direção do gesto
+      tl.to([word, nameEl], { xPercent: -24 * dir, autoAlpha: 0, duration: .35, ease: 'power2.in' }, 0)
+        .add(() => { word.textContent = f.word; nameEl.textContent = f.name; })
+        .fromTo([word, nameEl], { xPercent: 24 * dir }, { xPercent: 0, autoAlpha: 1, duration: .6, ease: 'power3.out', stagger: .05 });
+      // portas giram uma a uma, em onda, no sentido do arraste
+      const order = hDoors.slice().sort((a, b) => (a.dataset.x - b.dataset.x) * dir);
+      order.forEach((d, i) => {
+        const t0 = .05 + i * .045;
+        tl.to(d, { scaleX: 0, duration: .22, ease: 'power2.in' }, t0)
+          .add(() => paintDoor(d, f.k), t0 + .22)
+          .to(d, { scaleX: 1, duration: .32, ease: 'power2.out' }, t0 + .22);
+      });
+      // peças flutuantes saem por um lado e as novas entram pelo outro
+      parts.forEach((p, i) => {
+        const r = baseRot[i];
+        const t0 = i * .04;
+        tl.to(p, { x: -220 * dir, y: (i % 2 ? -40 : 40), rotation: r - 60 * dir, autoAlpha: 0, duration: .45, ease: 'power2.in' }, t0)
+          .add(() => { p.src = src(p.dataset.kind, f.k); }, t0 + .45)
+          .fromTo(p, { x: 220 * dir, y: (i % 2 ? 40 : -40), rotation: r + 60 * dir }, { x: 0, y: 0, rotation: r, autoAlpha: 1, duration: .8, ease: 'back.out(1.4)' }, t0 + .45);
+      });
     };
 
     sws.forEach(s => s.addEventListener('click', () => go(+s.dataset.i)));

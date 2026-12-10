@@ -1,24 +1,11 @@
-/* Cores do acabamento com transição nativa (sem recalcular no JS a cada quadro) */
-@property --fx-bg { syntax: '<color>'; inherits: true; initial-value: #E9DFCF; }
-@property --fx-ink { syntax: '<color>'; inherits: true; initial-value: #2A2118; }
-@property --fx-mute { syntax: '<color>'; inherits: true; initial-value: rgba(42, 33, 24, .66); }
-@property --fx-acc { syntax: '<color>'; inherits: true; initial-value: #8E6A3E; }
-@property --fx-wall { syntax: '<color>'; inherits: true; initial-value: #F6F0E6; }
-@property --fx-floor { syntax: '<color>'; inherits: true; initial-value: #CDBFA9; }
-@property --fx-hd { syntax: '<color>'; inherits: true; initial-value: #B48A4E; }
-@property --fx-cava { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, .28); }
-
 /* ===== Acabamentos: arraste e o ambiente inteiro muda ===== */
 .fx {
   --fx-bg: #E9DFCF; --fx-ink: #2A2118; --fx-mute: rgba(42, 33, 24, .66); --fx-acc: #8E6A3E;
   --fx-wall: #F6F0E6; --fx-floor: #CDBFA9; --fx-hd: #B48A4E; --fx-cava: rgba(0, 0, 0, .28);
   position: relative; overflow: hidden; background: var(--fx-bg); color: var(--fx-ink);
   padding: clamp(64px, 8vw, 112px) 0 clamp(56px, 7vw, 96px); touch-action: pan-y; outline: none;
-  transition: --fx-bg .6s ease, --fx-ink .6s ease, --fx-mute .6s ease, --fx-acc .6s ease, --fx-wall .6s ease, --fx-floor .6s ease, --fx-hd .6s ease, --fx-cava .6s ease;
 }
-.fx__frame { position: relative; z-index: 1; will-change: transform; }
-.fx__scene.fx__scene--next { position: absolute; inset: 0; opacity: 0; box-shadow: none !important; pointer-events: none; will-change: opacity; }
-.fx__word { opacity: .12; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
+.fx__word { opacity: .15; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
 .fx__word span { font: 300 clamp(120px, 24vw, 380px)/.8 var(--f-head); text-transform: uppercase; letter-spacing: -.03em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px var(--fx-acc); }
 .fx__grid { position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas: "head stage" "body stage" "nav nav"; gap: 0 clamp(28px, 5vw, 72px); align-items: center; }
 .fx__head { grid-area: head; align-self: end; }
@@ -83,3 +70,22 @@
   .fx__p--1 { left: -6%; top: -2%; }
   .fx__p--5 { right: -8%; }
 }
+
+/* ---- Camadas da animação (só transform e opacidade, compostas na GPU) ---- */
+.fx__bgnext { position: absolute; inset: 0; background: var(--fx-bg); opacity: 0; pointer-events: none; will-change: opacity; }
+.fx { transition: color .6s ease; }
+.fx .kicker, .fx__title, .fx__desc, .fx__match, .fx__match b, .fx__note { transition: color .6s ease; }
+.fx__sw { transition: border-color .25s, background-color .6s ease, color .6s ease; }
+.fx__arrow { transition: transform .25s var(--ease), background-color .6s ease, color .6s ease; }
+.fx__scene { transition: background-color .6s ease; }
+.fx-wall, .fx-floor { transition: fill .6s ease; }
+.fx__frame { position: relative; z-index: 1; }
+.fx__doors { position: absolute; inset: 0; z-index: 2; container-type: inline-size; pointer-events: none; }
+.fx__top { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+.fx__door { position: absolute; will-change: transform; backface-visibility: hidden; transform: translateZ(0); }
+.fx__door > i { position: absolute; display: block; }
+.fx__tex { background-image: var(--tx); background-size: 100cqw 76cqw; background-position: calc(var(--x) * -.125cqw) calc(var(--y) * -.125cqw); border-radius: .25cqw; }
+.fx__sh { background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, .14)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .16); border-radius: .25cqw; }
+.fx__hd { background: var(--fx-hd); border-radius: .25cqw; transition: background-color .6s ease; }
+.fx__cava { background: var(--fx-cava); transition: background-color .6s ease; }
+.fx__p { filter: none; }
