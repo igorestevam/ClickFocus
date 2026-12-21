@@ -73,7 +73,7 @@ O site **não recebe pagamentos nem possui backend ou banco de dados para salvar
 
 - **WhatsApp Business:** [(27) 99224-9680](https://wa.me/5527992249680)
 - **E-mail de contato:** [igorestevam1900@gmail.com](mailto:igorestevam1900@gmail.com)
-- **Site:** https://clickfocusbr.vercel.app/
+- **Site:** https://clickfocus.com.br/
 
 Os dados oficiais estão concentrados no início de `assets/app.js`:
 
@@ -98,14 +98,14 @@ Mensagens podem ser enviadas a qualquer momento, mas as respostas são realizada
 
 Para mensagens de prospecção, use o endereço do site com `?seg=`:
 
-- `https://clickfocusbr.vercel.app/?seg=marcenaria`: mostra primeiro o projeto Veio & Prumo e já marca "Marcenaria e móveis planejados" no formulário.
-- `https://clickfocusbr.vercel.app/?seg=esportes`: mostra primeiro Solare e VOLT e já marca "Esportes e academias".
+- `https://clickfocus.com.br/?seg=marcenaria`: mostra primeiro o projeto Veio & Prumo e já marca "Marcenaria e móveis planejados" no formulário.
+- `https://clickfocus.com.br/?seg=esportes`: mostra primeiro Solare e VOLT e já marca "Esportes e academias".
 
 É a mesma página, sem cópias: o endereço canônico continua sendo o principal. Os segmentos ficam no objeto `SEGMENTS`, no início de `assets/app.js`.
 
 ## Medição de acessos (Umami Cloud)
 
-A medição usa o ID do site em `UMAMI_WEBSITE_ID`, no início de `assets/app.js` (apagar o valor desliga tudo, sem carregar script de terceiros). Só são contadas visitas em `clickfocusbr.vercel.app` (`data-domains`): prévias da Vercel e testes locais ficam de fora. **Se o site mudar de endereço, atualize esse domínio no código e no painel do Umami.**
+A medição usa o ID do site em `UMAMI_WEBSITE_ID`, no início de `assets/app.js` (apagar o valor desliga tudo, sem carregar script de terceiros). Só são contadas visitas em `clickfocus.com.br` e `www.clickfocus.com.br` (`data-domains`): prévias da Vercel e testes locais ficam de fora. **Se o site mudar de endereço, atualize esse domínio no código e no painel do Umami.**
 
 Eventos enviados (nenhum leva nome, telefone ou texto digitado):
 
@@ -162,13 +162,19 @@ Abra [http://localhost:8000](http://localhost:8000) ou abra `index.html` diretam
 
 ## Página de links para a bio do Instagram
 
-A ClickFocus também oferece uma página independente em [**clickfocusbr.vercel.app/links**](https://clickfocusbr.vercel.app/links), servida por `links.html` usando `assets/links-bio.css`, com rota `/links` configurada em `vercel.json` e cópia de compatibilidade em `links/index.html`. Ela reúne **WhatsApp Business, site oficial, portfólio demonstrativo e e-mail**.
+A ClickFocus também oferece uma página independente em [**clickfocus.com.br/links**](https://clickfocus.com.br/links), servida por `links.html` usando `assets/links-bio.css`, com rota `/links` configurada em `vercel.json` e cópia de compatibilidade em `links/index.html`. Ela reúne **WhatsApp Business, site oficial, portfólio demonstrativo e e-mail**.
 
 - **Importante:** não há botão ou link da landing page principal (`index.html`) para essa página. Ela existe apenas como destino do link colocado na bio ou compartilhado diretamente.
 - A URL é pública para quem a conhece; **não é uma página protegida por senha nem limitada tecnicamente a cliques do Instagram**. O `noindex,nofollow` é apenas uma solicitação aos mecanismos de busca, não um controle de acesso.
 - Para adicionar ou remover opções no futuro, edite as âncoras dentro de `<nav class="links-list">` em `links/index.html` e publique normalmente pelo GitHub/Vercel.
 - O visual usa a identidade da ClickFocus e os mesmos arquivos oficiais de logo/favicon, referenciados por caminhos absolutos (`/assets/`) para funcionar em `/links` e `/links/`.
-- Os links de site e portfólio apontam para o domínio atual `https://clickfocusbr.vercel.app/`, e podem ser atualizados se o endereço mudar.
+- Os links de site e portfólio apontam para o domínio atual `https://clickfocus.com.br/`, e podem ser atualizados se o endereço mudar.
+
+## Hospedagem
+
+- **Domínio:** `clickfocus.com.br`, registrado no Registro.br, com DNS no Cloudflare.
+- **Site:** Cloudflare Pages (plano gratuito, uso comercial permitido), publicado automaticamente a cada mudança na branch `main`. Não há etapa de build: a pasta publicada é a raiz do repositório. A rota `/links` funciona sem configuração, porque o Pages serve `links.html` nesse endereço.
+- **Endereço antigo:** o projeto na Vercel continua existindo só para redirecionar `clickfocusbr.vercel.app` para o domínio novo (regra `redirects` no `vercel.json`), preservando links já compartilhados.
 
 ## Publicação e responsabilidade comercial
 
