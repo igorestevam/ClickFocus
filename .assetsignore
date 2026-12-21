@@ -1,5 +1,7 @@
 # Arquivos do repositório que não fazem parte do site (não são publicados no Cloudflare)
 README.md
 vercel.json
+wrangler.jsonc
 .gitignore
 .git
+.wrangler
