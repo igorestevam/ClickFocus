@@ -23,12 +23,13 @@
      Cole aqui o "Website ID" criado no painel do Umami Cloud para ligar a medição.
      Vazio = nenhum script de terceiros é carregado e nada é medido.
      Os eventos nunca levam nome, telefone ou texto digitado pelo visitante. */
-  const UMAMI_WEBSITE_ID = '';
+  const UMAMI_WEBSITE_ID = '60e9289d-a637-421a-93d1-345139019c38';
   if (/^[0-9a-f-]{36}$/i.test(UMAMI_WEBSITE_ID)) {
     const s = document.createElement('script');
     s.defer = true;
     s.src = 'https://cloud.umami.is/script.js';
     s.dataset.websiteId = UMAMI_WEBSITE_ID;
+    s.dataset.domains = 'clickfocusbr.vercel.app'; // só conta o site oficial (prévias e testes locais ficam de fora)
     document.head.append(s);
   }
   const trackEvent = (name, data) => { try { window.umami?.track(name, data); } catch (_) { /* medição nunca quebra o site */ } };

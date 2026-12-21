@@ -105,7 +105,7 @@ Para mensagens de prospecção, use o endereço do site com `?seg=`:
 
 ## Medição de acessos (Umami Cloud)
 
-A medição está pronta, mas **desligada** até que o ID do site seja colado em `UMAMI_WEBSITE_ID`, no início de `assets/app.js`. Enquanto estiver vazio, nenhum script de terceiros é carregado.
+A medição usa o ID do site em `UMAMI_WEBSITE_ID`, no início de `assets/app.js` (apagar o valor desliga tudo, sem carregar script de terceiros). Só são contadas visitas em `clickfocusbr.vercel.app` (`data-domains`): prévias da Vercel e testes locais ficam de fora. **Se o site mudar de endereço, atualize esse domínio no código e no painel do Umami.**
 
 Eventos enviados (nenhum leva nome, telefone ou texto digitado):
 
