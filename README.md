@@ -173,7 +173,7 @@ A ClickFocus também oferece uma página independente em [**clickfocus.com.br/li
 ## Hospedagem
 
 - **Domínio:** `clickfocus.com.br`, registrado no Registro.br, com DNS no Cloudflare.
-- **Site:** Cloudflare Pages (plano gratuito, uso comercial permitido), publicado automaticamente a cada mudança na branch `main`. Não há etapa de build: a pasta publicada é a raiz do repositório. A rota `/links` funciona sem configuração, porque o Pages serve `links.html` nesse endereço.
+- **Site:** Cloudflare Workers com arquivos estáticos (plano gratuito, uso comercial permitido), publicado automaticamente a cada mudança na branch `main` (`npx wrangler deploy`). Não há etapa de build: a pasta publicada é a raiz do repositório, menos o que está em `.assetsignore`. A rota `/links` funciona sem configuração, porque o Cloudflare serve `links.html` nesse endereço.
 - **Endereço antigo:** o projeto na Vercel continua existindo só para redirecionar `clickfocusbr.vercel.app` para o domínio novo (regra `redirects` no `vercel.json`), preservando links já compartilhados.
 
 ## Publicação e responsabilidade comercial
