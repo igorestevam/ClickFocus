@@ -19,6 +19,57 @@
     document.querySelectorAll(`[data-demo-host="${id}"]`).forEach(el => { el.textContent = url.replace(/^https?:\/\//, '').replace(/\/$/, ''); });
   });
 
+  /* ---------- Medição de acessos (Umami Cloud) ----------
+     Cole aqui o "Website ID" criado no painel do Umami Cloud para ligar a medição.
+     Vazio = nenhum script de terceiros é carregado e nada é medido.
+     Os eventos nunca levam nome, telefone ou texto digitado pelo visitante. */
+  const UMAMI_WEBSITE_ID = '60e9289d-a637-421a-93d1-345139019c38';
+  if (/^[0-9a-f-]{36}$/i.test(UMAMI_WEBSITE_ID)) {
+    const s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://cloud.umami.is/script.js';
+    s.dataset.websiteId = UMAMI_WEBSITE_ID;
+    s.dataset.domains = 'clickfocusbr.vercel.app'; // só conta o site oficial (prévias e testes locais ficam de fora)
+    document.head.append(s);
+  }
+  const trackEvent = (name, data) => { try { window.umami?.track(name, data); } catch (_) { /* medição nunca quebra o site */ } };
+
+  /* ---------- Links por segmento (ex.: ?seg=marcenaria) ----------
+     Mostra primeiro os exemplos do ramo e já marca o ramo no formulário. */
+  const SEGMENTS = {
+    marcenaria: { projects: ['veio'], form: 'Marcenaria e móveis planejados', note: 'Separamos primeiro os exemplos de marcenaria e móveis planejados.' },
+    esportes: { projects: ['solare', 'volt'], form: 'Esportes e academias', note: 'Separamos primeiro os exemplos de esportes e academias.' }
+  };
+  const SEGMENT_ALIASES = { moveis: 'marcenaria', 'moveis-planejados': 'marcenaria', esporte: 'esportes', 'beach-tennis': 'esportes', academia: 'esportes', academias: 'esportes' };
+  const segKey = (() => {
+    const raw = (new URLSearchParams(location.search).get('seg') || '').trim().toLowerCase();
+    const key = SEGMENT_ALIASES[raw] || raw;
+    return Object.prototype.hasOwnProperty.call(SEGMENTS, key) ? key : '';
+  })();
+  const segment = segKey ? SEGMENTS[segKey] : null;
+  if (segment) {
+    const track0 = document.getElementById('works-track');
+    const intro = track0?.querySelector('.works__intro');
+    if (track0 && intro) {
+      let anchor = intro;
+      segment.projects.forEach(id => {
+        const card = track0.querySelector('.proj--' + id);
+        if (card) { anchor.after(card); anchor = card; }
+      });
+      const cards = Array.from(track0.querySelectorAll('.proj'));
+      const total = String(cards.length).padStart(2, '0');
+      cards.forEach((card, i) => {
+        const num = card.querySelector('.proj__num');
+        if (num) num.textContent = String(i + 1).padStart(2, '0') + ' — ' + total;
+      });
+      const lead = intro.querySelector('.lead');
+      if (lead) lead.append(' ' + segment.note);
+    }
+    const radio = document.querySelector(`#contact-form input[name="segment"][value="${segment.form}"]`);
+    if (radio) radio.checked = true;
+    trackEvent('link-segmento', { segmento: segKey });
+  }
+
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -279,6 +330,8 @@
     cmp.addEventListener('pointermove', e => { if (dragging) fromEvent(e); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => cmp.addEventListener(ev, () => { dragging = false; cmp.classList.remove('is-dragging'); }));
     range.addEventListener('input', () => { touched = true; set(+range.value); });
+    let cmpTracked = false;
+    ['pointerdown', 'input'].forEach(ev => cmp.addEventListener(ev, () => { if (!cmpTracked) { cmpTracked = true; trackEvent('comparador-usar'); } }));
     if (!reduced && 'IntersectionObserver' in window) {
       const hint = new IntersectionObserver(([en]) => {
         if (!en.isIntersecting) return;
@@ -527,6 +580,7 @@
     closeModal();
     previousFocus = opener;
     activeModal = next;
+    trackEvent('projeto-abrir', { projeto: id });
     next.classList.add('is-open');
     next.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
@@ -563,6 +617,7 @@
     });
     btn.setAttribute('aria-expanded', String(nowOpen));
     btn.closest('.faq__item')?.classList.toggle('is-open', nowOpen);
+    if (nowOpen) trackEvent('faq-abrir', { pergunta: btn.id.replace('faq-trigger-', '') });
   }));
 
   /* ---------- Contatos configurados ---------- */
@@ -580,6 +635,23 @@
     waLink.href = 'https://wa.me/' + WHATSAPP_BUSINESS + '?text=' + encodeURIComponent('Olá! Encontrei a ClickFocus pelo site e gostaria de solicitar um orçamento.');
   }
 
+  /* ---------- Eventos de clique (sem dados pessoais) ---------- */
+  const originOf = el => {
+    if (el.closest('#dock')) return 'barra-celular';
+    if (el.closest('#mobile-menu')) return 'menu-celular';
+    if (el.closest('#site-header')) return 'topo';
+    if (el.closest('#footer')) return 'rodape';
+    return el.closest('section[id]')?.id || 'pagina';
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest?.('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href === '#contato') trackEvent('orcamento-clique', { origem: originOf(a) });
+    else if (href.startsWith('https://wa.me/')) trackEvent('whatsapp-direto', { origem: originOf(a) });
+    else if (/^https:\/\/[^/]+\.vercel\.app/.test(a.href) && a.hostname !== location.hostname) trackEvent('demo-visitar', { site: a.hostname.replace('.vercel.app', '') });
+  });
+
   /* ---------- Formulário + prévia ao vivo ---------- */
   const form = $('#contact-form');
   const feedback = $('#contact-feedback');
@@ -587,14 +659,16 @@
   const previewTime = $('#brief-time');
   function buildBriefing(data, placeholder) {
     const v = (k, fb) => String(data.get(k) || '').trim() || fb;
+    // Campos opcionais vazios aparecem como "—" na prévia e ficam fora da mensagem final.
+    const line = (label, k) => { const val = v(k, placeholder ? '—' : ''); return val ? label + ': ' + val : ''; };
     return [
       'Olá, ClickFocus! Gostaria de solicitar um orçamento de landing page.',
-      'Nome: ' + v('name', placeholder ? '—' : ''),
-      'E-mail: ' + v('email', placeholder ? '—' : ''),
-      'WhatsApp: ' + v('phone', 'Não informado'),
-      'Projeto: ' + v('projectType', ''),
-      'Sobre: ' + v('message', placeholder ? '—' : '')
-    ].join('\n');
+      line('Nome', 'name'),
+      line('Negócio', 'business'),
+      line('Ramo', 'segment'),
+      line('Projeto', 'projectType'),
+      line('Sobre', 'message')
+    ].filter(Boolean).join('\n');
   }
   function updatePreview() {
     if (!form || !preview) return;
@@ -604,6 +678,8 @@
       previewTime.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     }
   }
+  let formStarted = false;
+  form?.addEventListener('input', () => { if (!formStarted) { formStarted = true; trackEvent('formulario-inicio'); } }, { capture: true });
   form?.addEventListener('input', updatePreview);
   form?.addEventListener('change', updatePreview);
   updatePreview();
@@ -619,7 +695,10 @@
       notify('Confira os campos obrigatórios antes de continuar.', 'err');
       return;
     }
-    const briefing = buildBriefing(new FormData(form), false);
+    const fd = new FormData(form);
+    const briefing = buildBriefing(fd, false);
+    // Intenção de contato: abrir o WhatsApp não garante que a mensagem foi enviada.
+    trackEvent('formulario-whatsapp', { ramo: String(fd.get('segment') || 'não informado'), projeto: String(fd.get('projectType') || '') });
     if (activeBusiness) {
       window.open('https://wa.me/' + WHATSAPP_BUSINESS + '?text=' + encodeURIComponent(briefing), '_blank', 'noopener,noreferrer');
       notify('O WhatsApp foi solicitado em uma nova aba. Se seu navegador bloquear a abertura, permita o pop-up e tente novamente. Revise e envie a mensagem no aplicativo.', 'ok');

@@ -62,7 +62,7 @@ const DEMO_URLS = {
 
 O site **não calcula preços nem envia propostas automaticamente**. O objetivo do formulário é organizar o briefing e direcionar o visitante ao atendimento.
 
-1. O visitante preenche nome, e-mail, telefone opcional, tipo de projeto e descrição.
+1. O visitante preenche o nome (único campo obrigatório) e, se quiser, o nome do negócio, o ramo, o tipo de projeto e uma descrição. Não pedimos e-mail nem telefone: a conversa continua no WhatsApp, onde o número já chega junto com a mensagem.
 2. O botão **Continuar no WhatsApp** abre uma conversa com as informações preenchidas para o número oficial **(27) 99224-9680**.
 3. **O próprio visitante precisa confirmar o envio da mensagem no WhatsApp**.
 4. O atendimento analisa a solicitação e envia uma proposta individual, incluindo escopo, prazo, valor, revisões e possíveis custos adicionais.
@@ -94,6 +94,35 @@ Horário confirmado para atendimento comercial por mensagens:
 
 Mensagens podem ser enviadas a qualquer momento, mas as respostas são realizadas conforme a disponibilidade durante o horário informado. O mesmo horário deve ser configurado no perfil do WhatsApp Business e, caso a rotina mude, atualizado aqui e na página. Não anunciamos atendimento 24 horas nem respostas imediatas.
 
+## Links por segmento (prospecção)
+
+Para mensagens de prospecção, use o endereço do site com `?seg=`:
+
+- `https://clickfocusbr.vercel.app/?seg=marcenaria`: mostra primeiro o projeto Veio & Prumo e já marca "Marcenaria e móveis planejados" no formulário.
+- `https://clickfocusbr.vercel.app/?seg=esportes`: mostra primeiro Solare e VOLT e já marca "Esportes e academias".
+
+É a mesma página, sem cópias: o endereço canônico continua sendo o principal. Os segmentos ficam no objeto `SEGMENTS`, no início de `assets/app.js`.
+
+## Medição de acessos (Umami Cloud)
+
+A medição usa o ID do site em `UMAMI_WEBSITE_ID`, no início de `assets/app.js` (apagar o valor desliga tudo, sem carregar script de terceiros). Só são contadas visitas em `clickfocusbr.vercel.app` (`data-domains`): prévias da Vercel e testes locais ficam de fora. **Se o site mudar de endereço, atualize esse domínio no código e no painel do Umami.**
+
+Eventos enviados (nenhum leva nome, telefone ou texto digitado):
+
+| Evento | Quando acontece | Dados |
+| --- | --- | --- |
+| `orcamento-clique` | Clique em qualquer botão "Solicitar orçamento" | `origem` (topo, hero, barra-celular, menu-celular…) |
+| `whatsapp-direto` | Clique em um link direto para o WhatsApp | `origem` |
+| `projeto-abrir` | Abertura dos detalhes de um projeto | `projeto` |
+| `demo-visitar` | Clique para visitar um site demonstrativo | `site` |
+| `comparador-usar` | Primeira interação com o comparador | — |
+| `faq-abrir` | Abertura de uma pergunta frequente | `pergunta` (número) |
+| `formulario-inicio` | Primeira digitação ou escolha no formulário | — |
+| `formulario-whatsapp` | Clique em "Continuar no WhatsApp" com o formulário válido | `ramo`, `projeto` |
+| `link-segmento` | Visita por um link `?seg=` | `segmento` |
+
+`formulario-whatsapp` é **intenção de contato**: mostra que o WhatsApp foi aberto, não que a mensagem foi enviada nem que houve contratação.
+
 ## Identidade visual
 
 - **Paleta principal:** preto `#0B0B10`, roxo elétrico `#8B3DFF` e branco.
@@ -104,6 +133,9 @@ Arquivos em `assets/`:
 - `clickfocus-logo.svg` — versão clara com a marca original, exibida neste README;
 - `clickfocus-logo-dark.svg` — versão adaptada para o fundo escuro do cabeçalho e do rodapé;
 - `favicon.svg` — ícone derivado da mesma marca, com **fundo transparente** e contraste adaptado ao tema do navegador.
+- `fonts/` — Space Grotesk, Inter e JetBrains Mono hospedadas no próprio site (licença SIL OFL 1.1). As fontes que só aparecem nas miniaturas do portfólio continuam vindo do Google Fonts, sem bloquear o carregamento.
+
+Os ícones são SVGs do Font Awesome Free 6.7.2 (licença CC BY 4.0), embutidos no início do `index.html`. Para usar um ícone novo, copie o `<symbol>` correspondente para esse bloco e use `<i class="ico ico--nome"><svg …><use href="#ico-nome"/></svg></i>`.
 
 ## Rodar localmente
 

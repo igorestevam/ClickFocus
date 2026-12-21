@@ -25,12 +25,14 @@
 <meta content="A ClickFocus cria landing pages, sites de uma página, para pequenos e médios negócios. Textos simples, visual caprichado e contato direto pelo WhatsApp." name="description"/>
 <meta content="#07070B" name="theme-color"/>
 <link href="assets/favicon.svg?v=2" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="/assets/fonts/space-grotesk-latin.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/assets/fonts/inter-latin.woff2" rel="preload" type="font/woff2"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://cdnjs.cloudflare.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Jost:wght@300;400&amp;family=Manrope:wght@500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
-<link href="assets/site.css?v=3" rel="stylesheet"/>
+<!-- Fontes usadas só nas miniaturas do portfólio: carregam sem bloquear a página -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Jost:wght@300;400&amp;family=Manrope:wght@500;600&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&amp;text=Mosco%20Torrefa%C3%A7%C3%A3o&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
+<link href="assets/site.css?v=4" rel="stylesheet"/>
 <script>
   document.documentElement.classList.add('js');
   // Segurança: se o script principal não carregar, o conteúdo volta a ficar visível.
@@ -38,6 +40,8 @@
 </script>
 </head>
 <body>
+<!-- Ícones: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com · Licença CC BY 4.0 (https://fontawesome.com/license/free) -->
+<svg aria-hidden="true" class="ico-sprite" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="ico-arrow-down" viewBox="0 0 384 512"><path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></symbol><symbol id="ico-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="ico-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="ico-arrow-up-right" viewBox="0 0 448 512"><path transform="rotate(-45 224 256)" d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="ico-arrow-up-right-from-square" viewBox="0 0 512 512"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3l0 82.7c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 32C35.8 32 0 67.8 0 112L0 432c0 44.2 35.8 80 80 80l320 0c44.2 0 80-35.8 80-80l0-112c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 112c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-320c0-8.8 7.2-16 16-16l112 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 32z"/></symbol><symbol id="ico-arrows-left-right" viewBox="0 0 512 512"><path d="M406.6 374.6l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224l-293.5 0 41.4-41.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288l293.5 0-41.4 41.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></symbol><symbol id="ico-check" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol><symbol id="ico-circle-question" viewBox="0 0 512 512"><path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm169.8-90.7c7.9-22.3 29.1-37.3 52.8-37.3l58.3 0c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24l0-13.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1l-58.3 0c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol><symbol id="ico-clock" viewBox="0 0 512 512"><path d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></symbol><symbol id="ico-crown" viewBox="0 0 576 512"><path d="M309 106c11.4-7 19-19.7 19-34c0-22.1-17.9-40-40-40s-40 17.9-40 40c0 14.4 7.6 27 19 34L209.7 220.6c-9.1 18.2-32.7 23.4-48.6 10.7L72 160c5-6.7 8-15 8-24c0-22.1-17.9-40-40-40S0 113.9 0 136s17.9 40 40 40c.2 0 .5 0 .7 0L86.4 427.4c5.5 30.4 32 52.6 63 52.6l277.2 0c30.9 0 57.4-22.1 63-52.6L535.3 176c.2 0 .5 0 .7 0c22.1 0 40-17.9 40-40s-17.9-40-40-40s-40 17.9-40 40c0 9 3 17.3 8 24l-89.1 71.3c-15.9 12.7-39.5 7.5-48.6-10.7L309 106z"/></symbol><symbol id="ico-envelope" viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16l0 22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1l0-22.1c0-8.8-7.2-16-16-16L64 112zM48 212.2L48 384c0 8.8 7.2 16 16 16l384 0c8.8 0 16-7.2 16-16l0-171.8L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64l384 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z"/></symbol><symbol id="ico-hand-pointer" viewBox="0 0 448 512"><path d="M128 40c0-22.1 17.9-40 40-40s40 17.9 40 40l0 148.2c8.5-7.6 19.7-12.2 32-12.2c20.6 0 38.2 13 45 31.2c8.8-9.3 21.2-15.2 35-15.2c25.3 0 46 19.5 47.9 44.3c8.5-7.7 19.8-12.3 32.1-12.3c26.5 0 48 21.5 48 48l0 48 0 16 0 48c0 70.7-57.3 128-128 128l-16 0-64 0-.1 0-5.2 0c-5 0-9.9-.3-14.7-1c-55.3-5.6-106.2-34-140-79L8 336c-13.3-17.7-9.7-42.7 8-56s42.7-9.7 56 8l56 74.7L128 40zM240 304c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 96c0 8.8 7.2 16 16 16s16-7.2 16-16l0-96zm48-16c-8.8 0-16 7.2-16 16l0 96c0 8.8 7.2 16 16 16s16-7.2 16-16l0-96c0-8.8-7.2-16-16-16zm80 16c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 96c0 8.8 7.2 16 16 16s16-7.2 16-16l0-96z"/></symbol><symbol id="ico-image" viewBox="0 0 512 512"><path d="M448 80c8.8 0 16 7.2 16 16l0 319.8-5-6.5-136-176c-4.5-5.9-11.6-9.3-19-9.3s-14.4 3.4-19 9.3L202 340.7l-30.5-42.7C167 291.7 159.8 288 152 288s-15 3.7-19.5 10.1l-80 112L48 416.3l0-.3L48 96c0-8.8 7.2-16 16-16l384 0zM64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm80 192a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/></symbol><symbol id="ico-location-dot" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol><symbol id="ico-lock" viewBox="0 0 448 512"><path d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"/></symbol><symbol id="ico-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol><symbol id="ico-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol></svg>
 <a class="skip" href="#sobre">Pular para o conteúdo</a>
 <div aria-hidden="true" class="grain"></div>
 <div aria-hidden="true" class="progress"><span id="scroll-progress"></span></div>
@@ -63,6 +67,7 @@
 <div aria-hidden="true" class="menu" id="mobile-menu">
   <nav aria-label="Navegação mobile" class="menu__nav">
     <a href="#sobre"><small>01</small>Sobre</a>
+    <a href="#diferenca"><small>02</small>A diferença</a>
     <a href="#servicos"><small>03</small>Serviços</a>
     <a href="#portfolio"><small>04</small>Portfólio</a>
     <a href="#processo"><small>05</small>Como funciona</a>
@@ -70,8 +75,8 @@
     <a href="#contato"><small>07</small>Contato</a>
   </nav>
   <div class="menu__foot">
-    <a class="btn btn--primary btn--lg" href="#contato">Solicitar orçamento <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
-    <a class="menu__wa" href="https://wa.me/5527992249680?text=Ol%C3%A1%21%20Encontrei%20a%20ClickFocus%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i>(27) 99224-9680</a>
+    <a class="btn btn--primary btn--lg" href="#contato">Solicitar orçamento <i aria-hidden="true" class="ico ico--arrow-right"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-arrow-right"/></svg></i></a>
+    <a class="menu__wa" href="https://wa.me/5527992249680?text=Ol%C3%A1%21%20Encontrei%20a%20ClickFocus%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="ico ico--whatsapp"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-whatsapp"/></svg></i>(27) 99224-9680</a>
   </div>
 </div>
 
@@ -95,7 +100,7 @@
     <div class="hero__foot">
       <p class="hero__lead">Criamos sites de uma página, as chamadas <strong>landing pages</strong>, que mostram o que o seu negócio faz de um jeito simples e têm um botão que leva o cliente direto para o seu WhatsApp.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" data-magnetic="" href="#contato">Solicitar orçamento <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+        <a class="btn btn--primary btn--lg" data-magnetic="" href="#contato">Solicitar orçamento <i aria-hidden="true" class="ico ico--arrow-right"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-arrow-right"/></svg></i></a>
         <a class="btn btn--ghost btn--lg" data-magnetic="" href="#portfolio">Ver portfólio</a>
       </div>
     </div>
@@ -124,7 +129,7 @@
       <div class="about__text">
         <p class="text rv">A ClickFocus cria landing pages para pequenos e médios negócios. Landing page é um site de uma página só, feito para apresentar o seu serviço e receber contatos.</p>
         <p class="text rv">Cada página é pensada para o seu tipo de negócio, para quem você atende e para o material que você já tem. O visual e o que a página vai ter são combinados antes, no orçamento.</p>
-        <a class="btn btn--ghost rv" data-magnetic="" href="#servicos">Ver o que fazemos <i aria-hidden="true" class="fa-solid fa-arrow-down"></i></a>
+        <a class="btn btn--ghost rv" data-magnetic="" href="#servicos">Ver o que fazemos <i aria-hidden="true" class="ico ico--arrow-down"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-arrow-down"/></svg></i></a>
       </div>
       <ol class="principles">
         <li class="principle rv">
@@ -154,6 +159,7 @@
       </div>
       <p class="lead rv">O mesmo negócio apresentado de dois jeitos: primeiro com informação demais, depois do jeito que fazemos, com um caminho claro até o WhatsApp.</p>
     </div>
+    <p class="sr-only" id="compare-desc">Ilustração com o mesmo negócio fictício, uma arena de beach tennis, apresentado de dois jeitos. Sem foco: faixa de promoção piscando, menu com oito itens, título genérico, cinco botões diferentes, janela de newsletter, aviso de cookies e chat disputando a atenção. Com foco: um título claro sobre a primeira aula, uma frase de apoio e um único botão para agendar pelo WhatsApp.</p>
     <div class="cmp rv" id="compare" style="--pos:50%">
       <!-- Lado sem foco -->
       <div aria-hidden="true" class="cmp__pane noise">
@@ -183,10 +189,10 @@
           <div class="focus__art"><span class="focus__sun"></span><span class="focus__racket"></span><span class="focus__ball"></span></div>
         </div>
       </div>
-      <div aria-hidden="true" class="cmp__handle"><span><i class="fa-solid fa-arrows-left-right"></i></span></div>
+      <div aria-hidden="true" class="cmp__handle"><span><i class="ico ico--arrows-left-right"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-arrows-left-right"/></svg></i></span></div>
       <span aria-hidden="true" class="cmp__tag cmp__tag--l">Sem foco</span>
       <span aria-hidden="true" class="cmp__tag cmp__tag--r">Com foco</span>
-      <input aria-label="Comparar: mover para a esquerda mostra a página com foco, para a direita a página sem foco" class="cmp__range" max="100" min="0" type="range" value="50"/>
+      <input aria-describedby="compare-desc" aria-label="Comparar: mover para a esquerda mostra a página com foco, para a direita a página sem foco" class="cmp__range" max="100" min="0" type="range" value="50"/>
     </div>
     <p class="small cmp__note">Ilustração criada para fins de comparação. “Arena Pé na Areia” é um negócio fictício.</p>
   </div>
@@ -256,11 +262,11 @@
 
       <article class="tile tile--e rv" data-spot="">
         <ul aria-hidden="true" class="demo demo-tree">
-          <li style="--d:0"><i class="fa-regular fa-clock"></i><span>Horários e preços</span><b class="fa-solid fa-check"></b></li>
-          <li style="--d:1"><i class="fa-regular fa-image"></i><span>Fotos do trabalho</span><b class="fa-solid fa-check"></b></li>
-          <li style="--d:2"><i class="fa-solid fa-location-dot"></i><span>Endereço e mapa</span><b class="fa-solid fa-check"></b></li>
-          <li style="--d:3"><i class="fa-regular fa-circle-question"></i><span>Perguntas frequentes</span><b class="fa-solid fa-check"></b></li>
-          <li style="--d:4"><i class="fa-brands fa-whatsapp"></i><span>Botão do WhatsApp</span><b class="fa-solid fa-check"></b></li>
+          <li style="--d:0"><i class="ico ico--clock"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-clock"/></svg></i><span>Horários e preços</span><b class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></b></li>
+          <li style="--d:1"><i class="ico ico--image"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-image"/></svg></i><span>Fotos do trabalho</span><b class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></b></li>
+          <li style="--d:2"><i class="ico ico--location-dot"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-location-dot"/></svg></i><span>Endereço e mapa</span><b class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></b></li>
+          <li style="--d:3"><i class="ico ico--circle-question"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-circle-question"/></svg></i><span>Perguntas frequentes</span><b class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></b></li>
+          <li style="--d:4"><i class="ico ico--whatsapp"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-whatsapp"/></svg></i><span>Botão do WhatsApp</span><b class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></b></li>
         </ul>
         <div class="tile__body">
           <h3>Tudo fácil de encontrar</h3>
@@ -280,7 +286,7 @@
             <p style="--d:2"><span>3</span>Ajustes no celular e no computador<b>feito</b></p>
             <p style="--d:3"><span>4</span>Site publicado<b>feito</b></p>
           </div>
-          <div class="ds__url"><i class="fa-solid fa-lock"></i><span>suaarena.com.br</span><em>no ar</em></div>
+          <div class="ds__url"><i class="ico ico--lock"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-lock"/></svg></i><span>suaarena.com.br</span><em>no ar</em></div>
         </div>
       </article>
     </div>
@@ -295,12 +301,12 @@
         <p class="label rv"><span>04</span>Portfólio</p>
         <h2 class="h2" data-split="" id="portfolio-title">Exemplos para você <em>imaginar o seu.</em></h2>
         <p class="lead rv">Todos são negócios fictícios, criados pela ClickFocus para mostrar estilos diferentes de página. Não são clientes reais.</p>
-        <p aria-hidden="true" class="works__hint">Continue rolando <i class="fa-solid fa-arrow-right"></i></p>
+        <p aria-hidden="true" class="works__hint">Continue rolando <i class="ico ico--arrow-right"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-arrow-right"/></svg></i></p>
       </div>
 
       <article class="proj proj--solare">
         <div class="proj__media" data-open-project="solare">
-          <div class="browser"><div class="browser__bar"><span></span><span></span><span></span><em data-demo-host="solare">solare-beach-tennis</em></div>
+          <div aria-hidden="true" class="browser"><div class="browser__bar"><span></span><span></span><span></span><em data-demo-host="solare">solare-beach-tennis</em></div>
             <div class="shot shot--solare">
               <div class="shot__nav"><b>Solare</b><span><i>Aulas</i><i>Horários</i><i>Alugar quadra</i></span></div>
               <div class="shot__hero">
@@ -318,7 +324,7 @@
           <ul class="proj__chips"><li>Horários com vagas</li><li>Reserva de quadra</li><li>Versão mobile</li></ul>
           <div class="proj__actions">
             <button aria-haspopup="dialog" class="btn btn--solid" data-project="solare" type="button">Ver detalhes</button>
-            <a class="proj__live" data-demo-link="solare" hidden="" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="proj__live" data-demo-link="solare" hidden="" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="ico ico--arrow-up-right-from-square"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-arrow-up-right-from-square"/></svg></i></a>
           </div>
           <p class="proj__note">Prévia ilustrativa do conceito.</p>
         </div>
@@ -326,7 +332,7 @@
 
       <article class="proj proj--veio">
         <div class="proj__media" data-open-project="veio">
-          <div class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>2 modelos de marcenaria</em></div>
+          <div aria-hidden="true" class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>2 modelos de marcenaria</em></div>
             <div class="shot shot--veio shot--split">
               <div class="shot__nav"><b>Veio</b><span><i>Ambientes</i><i>Projetos</i><i>Orçamento</i></span></div>
               <div class="shot__hero">
@@ -351,7 +357,7 @@
 
       <article class="proj proj--serena">
         <div class="proj__media" data-open-project="serena">
-          <div class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>serena-glow-appointments.vercel.app</em></div>
+          <div aria-hidden="true" class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>serena-glow-appointments.vercel.app</em></div>
             <div class="shot shot--serena">
               <div class="shot__nav"><b>Serena</b><span><i>Tratamentos</i><i>Sobre</i><i>Contato</i></span></div>
               <div class="shot__hero">
@@ -370,7 +376,7 @@
           <ul class="proj__chips"><li>Cormorant Garamond</li><li>Marfim &amp; sálvia</li><li>Versão mobile</li></ul>
           <div class="proj__actions">
             <button aria-haspopup="dialog" class="btn btn--solid" data-project="serena" type="button">Ver detalhes</button>
-            <a class="proj__live" href="https://serena-glow-appointments.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="proj__live" href="https://serena-glow-appointments.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="ico ico--arrow-up-right-from-square"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-arrow-up-right-from-square"/></svg></i></a>
           </div>
           <p class="proj__note">Prévia ilustrativa do conceito.</p>
         </div>
@@ -378,11 +384,11 @@
 
       <article class="proj proj--crown">
         <div class="proj__media" data-open-project="black-crown">
-          <div class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>black-crown-ten.vercel.app</em></div>
+          <div aria-hidden="true" class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>black-crown-ten.vercel.app</em></div>
             <div class="shot shot--crown">
               <div class="shot__nav"><b>Black Crown</b><span><i>Serviços</i><i>Rituais</i><i>Agenda</i></span></div>
               <div class="shot__center">
-                <i class="fa-solid fa-crown shot__icon"></i>
+                <i class="ico ico--crown shot__icon"><svg aria-hidden="true" focusable="false" width="1.125em" height="1em"><use href="#ico-crown"/></svg></i>
                 <p class="shot__k">Corte, navalha e ritual</p>
                 <p class="shot__h">O padrão de excelência em cada detalhe.</p>
                 <span class="shot__cta">Agendar horário</span>
@@ -399,7 +405,7 @@
           <ul class="proj__chips"><li>Preto &amp; dourado</li><li>Alto contraste</li><li>Versão mobile</li></ul>
           <div class="proj__actions">
             <button aria-haspopup="dialog" class="btn btn--solid" data-project="black-crown" type="button">Ver detalhes</button>
-            <a class="proj__live" href="https://black-crown-ten.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="proj__live" href="https://black-crown-ten.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="ico ico--arrow-up-right-from-square"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-arrow-up-right-from-square"/></svg></i></a>
           </div>
           <p class="proj__note">Prévia ilustrativa do conceito.</p>
         </div>
@@ -407,7 +413,7 @@
 
       <article class="proj proj--volt">
         <div class="proj__media" data-open-project="volt">
-          <div class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>volt-training-club.vercel.app</em></div>
+          <div aria-hidden="true" class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>volt-training-club.vercel.app</em></div>
             <div class="shot shot--volt">
               <div class="shot__nav"><b>VOLT</b><span><i>Modalidades</i><i>Planos</i><i>Aula experimental</i></span></div>
               <div class="shot__copy"><p class="shot__k">Treino sem desculpa</p><p class="shot__h">Energia alta. Resultado à vista.</p><span class="shot__cta">Começar agora</span></div>
@@ -424,7 +430,7 @@
           <ul class="proj__chips"><li>Preto &amp; vermelho</li><li>Tipografia inclinada</li><li>Versão mobile</li></ul>
           <div class="proj__actions">
             <button aria-haspopup="dialog" class="btn btn--solid" data-project="volt" type="button">Ver detalhes</button>
-            <a class="proj__live" href="https://volt-training-club.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="proj__live" href="https://volt-training-club.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="ico ico--arrow-up-right-from-square"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-arrow-up-right-from-square"/></svg></i></a>
           </div>
           <p class="proj__note">Prévia ilustrativa do conceito.</p>
         </div>
@@ -432,7 +438,7 @@
 
       <article class="proj proj--mosco">
         <div class="proj__media" data-open-project="mosco">
-          <div class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>mosco-cafe.vercel.app</em></div>
+          <div aria-hidden="true" class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>mosco-cafe.vercel.app</em></div>
             <div class="shot shot--mosco">
               <div class="shot__nav"><b>Mosco</b><span><i>Blends</i><i>Moagem</i><i>Assinatura</i></span></div>
               <div class="shot__copy"><p class="shot__k">Torra lenta · Cerrado Mineiro</p><p class="shot__h">Caramelo <em>&amp; Baunilha</em></p><span class="shot__cta">Pedir pelo WhatsApp</span></div>
@@ -450,7 +456,7 @@
           <ul class="proj__chips"><li>Marrom &amp; bege</li><li>Transições animadas</li><li>Versão mobile</li></ul>
           <div class="proj__actions">
             <button aria-haspopup="dialog" class="btn btn--solid" data-project="mosco" type="button">Ver detalhes</button>
-            <a class="proj__live" href="https://mosco-cafe.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="proj__live" href="https://mosco-cafe.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="ico ico--arrow-up-right-from-square"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-arrow-up-right-from-square"/></svg></i></a>
           </div>
           <p class="proj__note">Prévia ilustrativa do conceito.</p>
         </div>
@@ -459,7 +465,7 @@
       <div class="works__outro">
         <p class="works__outro-k">Próximo conceito</p>
         <p class="works__outro-h">O seu negócio, <em>em foco.</em></p>
-        <a class="btn btn--primary btn--lg" data-magnetic="" href="#contato">Quero uma página assim <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+        <a class="btn btn--primary btn--lg" data-magnetic="" href="#contato">Quero uma página assim <i aria-hidden="true" class="ico ico--arrow-right"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-arrow-right"/></svg></i></a>
       </div>
     </div>
     <div aria-hidden="true" class="works__bar"><span id="works-bar"></span></div>
@@ -469,7 +475,7 @@
 <!-- ============ MODAIS DOS PROJETOS ============ -->
 <div aria-hidden="true" aria-labelledby="project-title-solare" aria-modal="true" class="modal" id="project-solare" role="dialog">
   <div class="modal__dialog">
-    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="ico ico--xmark"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-xmark"/></svg></i></button>
     <div class="modal__grid">
       <div class="modal__preview">
         <div class="browser"><div class="browser__bar"><span></span><span></span><span></span></div>
@@ -500,11 +506,11 @@
         <p class="text">Areia, azul-marinho e laranja do pôr do sol, com ilustração própria de quadra e botões grandes, fáceis de tocar no celular.</p>
         <h4 class="modal__label">O que a demonstração tem</h4>
         <ul class="deliverables">
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Níveis de aula e planos com valores</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Grade de horários com vagas por turma</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Reserva de quadra com mensagem pronta para o WhatsApp</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Estrutura, localização e dúvidas frequentes</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Versão mobile completa</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Níveis de aula e planos com valores</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Grade de horários com vagas por turma</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Reserva de quadra com mensagem pronta para o WhatsApp</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Estrutura, localização e dúvidas frequentes</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Versão mobile completa</span></li>
         </ul>
         <div class="modal__ctas">
           <a class="btn btn--ghost" data-demo-link="solare" hidden="" rel="noopener noreferrer" target="_blank">Visitar site publicado ↗</a>
@@ -517,7 +523,7 @@
 
 <div aria-hidden="true" aria-labelledby="project-title-veio" aria-modal="true" class="modal" id="project-veio" role="dialog">
   <div class="modal__dialog modal__dialog--wide">
-    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="ico ico--xmark"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-xmark"/></svg></i></button>
     <p class="proj__tag">Marcenaria e móveis planejados</p>
     <h3 class="modal__title" id="project-title-veio">Escolha o modelo que quer ver</h3>
     <p class="text chooser__intro">Dois estilos diferentes para o mesmo tipo de negócio. Os dois mostram os projetos, explicam os diferenciais e levam o cliente direto para o orçamento no WhatsApp.</p>
@@ -537,9 +543,9 @@
           <h4 class="choice__t">Veio Marcenaria</h4>
           <p class="text">Tons de madeira, verde musgo e letras serifadas. Ideal para marcenaria de família que quer passar tradição e capricho.</p>
           <ul class="deliverables">
-            <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Ambientes atendidos e processo em 5 etapas</span></li>
-            <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Seletor de acabamento que muda o móvel na hora</span></li>
-            <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Pedido de orçamento com mensagem pronta</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Ambientes atendidos e processo em 5 etapas</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Seletor de acabamento que muda o móvel na hora</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Pedido de orçamento com mensagem pronta</span></li>
           </ul>
           <div class="swatches"><span class="swatch" style="background: #F5F0E8" title="Papel"></span><span class="swatch" style="background: #C48D57" title="Carvalho"></span><span class="swatch" style="background: #6E7A57" title="Verde musgo"></span><span class="swatch" style="background: #2A1F17" title="Café"></span></div>
           <a class="btn btn--solid choice__btn" data-demo-link="veio" hidden="" rel="noopener noreferrer" target="_blank">Ver o site da Veio ↗</a>
@@ -560,9 +566,9 @@
           <h4 class="choice__t">Prumo Planejados</h4>
           <p class="text">Preto, dourado e branco, com letras finas e fotos grandes. Ideal para móveis planejados de alto padrão.</p>
           <ul class="deliverables">
-            <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Galeria de projetos com filtro por ambiente</span></li>
-            <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Diferenciais claros e comparação com móvel pronto</span></li>
-            <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Orçamento em 30 segundos direto no WhatsApp</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Galeria de projetos com filtro por ambiente</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Diferenciais claros e comparação com móvel pronto</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Orçamento em 30 segundos direto no WhatsApp</span></li>
           </ul>
           <div class="swatches"><span class="swatch" style="background: #0C0C0C" title="Preto"></span><span class="swatch" style="background: #BE955C" title="Dourado"></span><span class="swatch" style="background: #F3F1EC" title="Off-white"></span><span class="swatch" style="background: #1FA855" title="WhatsApp"></span></div>
           <a class="btn btn--solid choice__btn" data-demo-link="prumo" hidden="" rel="noopener noreferrer" target="_blank">Ver o site da Prumo ↗</a>
@@ -578,7 +584,7 @@
 
 <div aria-hidden="true" aria-labelledby="project-title-serena" aria-modal="true" class="modal" id="project-serena" role="dialog">
   <div class="modal__dialog">
-    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="ico ico--xmark"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-xmark"/></svg></i></button>
     <div class="modal__grid">
       <div class="modal__preview">
         <div class="browser"><div class="browser__bar"><span></span><span></span><span></span></div>
@@ -605,11 +611,11 @@
         <p class="text">Marfim, areia, verde-sálvia e detalhes dourados, com títulos em Cormorant Garamond e botões demonstrativos de contato.</p>
         <h4 class="modal__label">O que a demonstração tem</h4>
         <ul class="deliverables">
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Estrutura de seções e hierarquia</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Direção visual e paleta</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Textos de apresentação</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Chamada demonstrativa para avaliação</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Versão mobile completa</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Estrutura de seções e hierarquia</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Direção visual e paleta</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Textos de apresentação</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Chamada demonstrativa para avaliação</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Versão mobile completa</span></li>
         </ul>
         <div class="modal__ctas">
           <a class="btn btn--ghost" href="https://serena-glow-appointments.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site publicado ↗</a>
@@ -622,14 +628,14 @@
 
 <div aria-hidden="true" aria-labelledby="project-title-black-crown" aria-modal="true" class="modal" id="project-black-crown" role="dialog">
   <div class="modal__dialog">
-    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="ico ico--xmark"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-xmark"/></svg></i></button>
     <div class="modal__grid">
       <div class="modal__preview">
         <div class="browser"><div class="browser__bar"><span></span><span></span><span></span></div>
           <div class="shot shot--crown">
             <div class="shot__nav"><b>Black Crown</b><span><i>Serviços</i><i>Rituais</i><i>Agenda</i></span></div>
             <div class="shot__center">
-              <i class="fa-solid fa-crown shot__icon"></i>
+              <i class="ico ico--crown shot__icon"><svg aria-hidden="true" focusable="false" width="1.125em" height="1em"><use href="#ico-crown"/></svg></i>
               <p class="shot__k">Corte, navalha e ritual</p>
               <p class="shot__h">O padrão de excelência em cada detalhe.</p>
               <span class="shot__cta">Agendar horário</span>
@@ -655,11 +661,11 @@
         <p class="text">Preto e dourado, títulos de alto contraste e uma apresentação inspirada no posicionamento de uma barbearia premium.</p>
         <h4 class="modal__label">O que a demonstração tem</h4>
         <ul class="deliverables">
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Estrutura de posicionamento premium</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Direção visual preto e dourado</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Textos de serviços e rituais</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Chamada demonstrativa para agendamento</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Versão mobile completa</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Estrutura de posicionamento premium</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Direção visual preto e dourado</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Textos de serviços e rituais</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Chamada demonstrativa para agendamento</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Versão mobile completa</span></li>
         </ul>
         <div class="modal__ctas">
           <a class="btn btn--ghost" href="https://black-crown-ten.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site publicado ↗</a>
@@ -672,7 +678,7 @@
 
 <div aria-hidden="true" aria-labelledby="project-title-volt" aria-modal="true" class="modal" id="project-volt" role="dialog">
   <div class="modal__dialog">
-    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="ico ico--xmark"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-xmark"/></svg></i></button>
     <div class="modal__grid">
       <div class="modal__preview">
         <div class="browser"><div class="browser__bar"><span></span><span></span><span></span></div>
@@ -701,11 +707,11 @@
         <p class="text">Vermelho vibrante sobre preto, contraste forte e elementos visuais que reforçam a proposta esportiva do conceito.</p>
         <h4 class="modal__label">O que a demonstração tem</h4>
         <ul class="deliverables">
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Página pensada para receber contatos</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Direção visual preto e vermelho</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Textos de modalidades</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Chamada demonstrativa para aula experimental</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Versão mobile completa</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Página pensada para receber contatos</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Direção visual preto e vermelho</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Textos de modalidades</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Chamada demonstrativa para aula experimental</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Versão mobile completa</span></li>
         </ul>
         <div class="modal__ctas">
           <a class="btn btn--ghost" href="https://volt-training-club.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site publicado ↗</a>
@@ -718,7 +724,7 @@
 
 <div aria-hidden="true" aria-labelledby="project-title-mosco" aria-modal="true" class="modal" id="project-mosco" role="dialog">
   <div class="modal__dialog">
-    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
+    <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="ico ico--xmark"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-xmark"/></svg></i></button>
     <div class="modal__grid">
       <div class="modal__preview">
         <div class="browser"><div class="browser__bar"><span></span><span></span><span></span></div>
@@ -749,11 +755,11 @@
         <p class="text">Cada blend (Trufado, Caramelo &amp; Baunilha, Menta &amp; Cacau, Frutas Cítricas e Clássico) tem cor e ilustrações próprias, com transições suaves ao longo de toda a página.</p>
         <h4 class="modal__label">O que o site tem</h4>
         <ul class="deliverables">
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Troca de blend com transição animada</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Escolha entre café em grãos e moído</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Guia de moagem e processo da torra</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Planos de assinatura e pedido pelo WhatsApp</span></li>
-          <li><i aria-hidden="true" class="fa-solid fa-check"></i><span>Versão mobile completa</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Troca de blend com transição animada</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Escolha entre café em grãos e moído</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Guia de moagem e processo da torra</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Planos de assinatura e pedido pelo WhatsApp</span></li>
+          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Versão mobile completa</span></li>
         </ul>
         <div class="modal__ctas">
           <a class="btn btn--ghost" href="https://mosco-cafe.vercel.app/" rel="noopener noreferrer" target="_blank">Visitar site publicado ↗</a>
@@ -803,7 +809,7 @@
       <h2 class="h2" data-split="" id="faq-title">Antes de pedir o <em>orçamento.</em></h2>
       <p class="lead rv">Respostas diretas para as dúvidas mais comuns.</p>
       <div class="faq__card rv">
-        <i aria-hidden="true" class="fa-brands fa-whatsapp"></i>
+        <i aria-hidden="true" class="ico ico--whatsapp"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-whatsapp"/></svg></i>
         <div><strong>Ficou alguma dúvida?</strong><p>Pergunte direto pelo WhatsApp Business.</p></div>
         <a class="btn btn--ghost btn--sm" href="https://wa.me/5527992249680?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20landing%20pages%20da%20ClickFocus." rel="noopener noreferrer" target="_blank">Perguntar</a>
       </div>
@@ -816,7 +822,7 @@
       <div class="faq__item rv"><button aria-controls="faq-panel-5" aria-expanded="false" class="faq__trigger" id="faq-trigger-5" type="button"><small>05</small><span>O que é domínio e eu preciso ter um?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-5" class="faq__panel" id="faq-panel-5" role="region"><div><p>Domínio é o endereço do site, como suaarena.com.br. Não é obrigatório para começar, mas passa mais confiança. O registro e a renovação são pagos à parte, e podemos ajudar a configurar se isso estiver no orçamento.</p></div></div></div>
       <div class="faq__item rv"><button aria-controls="faq-panel-6" aria-expanded="false" class="faq__trigger" id="faq-trigger-6" type="button"><small>06</small><span>Dá para colocar um botão de WhatsApp?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-6" class="faq__panel" id="faq-panel-6" role="region"><div><p>Sim. O botão abre uma conversa com o seu número, e a mensagem pode já ir escrita. Agendamento automático, sistemas de cadastro de clientes ou outras automações são avaliados e orçados à parte.</p></div></div></div>
       <div class="faq__item rv"><button aria-controls="faq-panel-7" aria-expanded="false" class="faq__trigger" id="faq-trigger-7" type="button"><small>07</small><span>Uma landing page garante mais vendas ou clientes?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-7" class="faq__panel" id="faq-panel-7" role="region"><div><p>Não. Uma boa página ajuda o cliente a entender o que você oferece e facilita o contato, mas o resultado também depende do seu serviço, do preço, da divulgação e de outros fatores. Não prometemos número de visitas, contatos ou vendas.</p></div></div></div>
-      <div class="faq__item rv"><button aria-controls="faq-panel-8" aria-expanded="false" class="faq__trigger" id="faq-trigger-8" type="button"><small>08</small><span>Os projetos do portfólio são de clientes reais?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-8" class="faq__panel" id="faq-panel-8" role="region"><div><p>Não. Solare Beach Tennis, Veio Marcenaria, Prumo Planejados, Serena Estética, Black Crown Barber Studio e VOLT Training Club são negócios fictícios, criados para mostrar estilos diferentes de página. Não representam clientes atendidos, resultados ou depoimentos reais.</p></div></div></div>    </div>
+      <div class="faq__item rv"><button aria-controls="faq-panel-8" aria-expanded="false" class="faq__trigger" id="faq-trigger-8" type="button"><small>08</small><span>Os projetos do portfólio são de clientes reais?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-8" class="faq__panel" id="faq-panel-8" role="region"><div><p>Não. Solare Beach Tennis, Veio Marcenaria, Prumo Planejados, Serena Estética, Black Crown Barber Studio, VOLT Training Club e Mosco Torrefação são negócios fictícios, criados para mostrar estilos diferentes de página. Não representam clientes atendidos, resultados ou depoimentos reais.</p></div></div></div>    </div>
   </div>
 </section>
 
@@ -838,14 +844,19 @@
             <input autocomplete="name" class="field__input" id="cf-name" name="name" placeholder="Como podemos te chamar?" required="" type="text"/>
           </div>
           <div class="field">
-            <label class="field__label" for="cf-email">E-mail</label>
-            <input autocomplete="email" class="field__input" id="cf-email" name="email" placeholder="voce@empresa.com" required="" type="email"/>
+            <label class="field__label" for="cf-business">Nome do negócio <small>(opcional)</small></label>
+            <input autocomplete="organization" class="field__input" id="cf-business" name="business" placeholder="Ex.: Marcenaria Mattos" type="text"/>
           </div>
         </div>
-        <div class="field">
-          <label class="field__label" for="cf-phone">WhatsApp <small>(opcional)</small></label>
-          <input autocomplete="tel" class="field__input" id="cf-phone" name="phone" placeholder="(00) 00000-0000" type="tel"/>
-        </div>
+        <fieldset class="field chips" id="cf-segment">
+          <legend class="field__label">Qual é o seu ramo? <small>(opcional)</small></legend>
+          <label class="chip"><input name="segment" type="radio" value="Marcenaria e móveis planejados"/><span>Marcenaria e móveis planejados</span></label>
+          <label class="chip"><input name="segment" type="radio" value="Esportes e academias"/><span>Esportes e academias</span></label>
+          <label class="chip"><input name="segment" type="radio" value="Estética e beleza"/><span>Estética e beleza</span></label>
+          <label class="chip"><input name="segment" type="radio" value="Barbearia"/><span>Barbearia</span></label>
+          <label class="chip"><input name="segment" type="radio" value="Alimentação e cafés"/><span>Alimentação e cafés</span></label>
+          <label class="chip"><input name="segment" type="radio" value="Outro ramo"/><span>Outro</span></label>
+        </fieldset>
         <fieldset class="field chips">
           <legend class="field__label">O que você precisa?</legend>
           <label class="chip"><input checked="" name="projectType" type="radio" value="Site de uma página para meu negócio"/><span>Site de uma página para meu negócio</span></label>
@@ -854,12 +865,12 @@
           <label class="chip"><input name="projectType" type="radio" value="Ainda não sei"/><span>Ainda não sei</span></label>
         </fieldset>
         <div class="field">
-          <label class="field__label" for="cf-message">Conte sobre o seu negócio</label>
-          <textarea class="field__input field__input--area" id="cf-message" name="message" placeholder="Ex.: tenho uma arena com 3 quadras e quero mostrar aulas e horários, e receber agendamentos pelo WhatsApp." required=""></textarea>
+          <label class="field__label" for="cf-message">Conte sobre o seu negócio <small>(opcional)</small></label>
+          <textarea class="field__input field__input--area" id="cf-message" name="message" placeholder="Ex.: tenho uma arena com 3 quadras e quero mostrar aulas e horários, e receber agendamentos pelo WhatsApp."></textarea>
         </div>
         <div aria-live="polite" class="form__feedback" id="contact-feedback" role="status"></div>
         <div class="form__submit">
-          <button class="btn btn--primary btn--lg" data-magnetic="" id="contact-submit" type="submit"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i><span id="contact-submit-label">Continuar no WhatsApp</span></button>
+          <button class="btn btn--primary btn--lg" data-magnetic="" id="contact-submit" type="submit"><i aria-hidden="true" class="ico ico--whatsapp"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-whatsapp"/></svg></i><span id="contact-submit-label">Continuar no WhatsApp</span></button>
           <p class="small" id="form-disclosure">Abriremos o WhatsApp com sua mensagem preenchida. Confira os dados e toque em enviar: nenhum briefing é enviado automaticamente.</p>
         </div>
       </form>
@@ -873,7 +884,7 @@
           <div class="chat__body">
             <div class="chat__bubble"><p id="brief-preview">Olá, ClickFocus! Gostaria de solicitar um orçamento de landing page.</p><time id="brief-time">--:--</time></div>
           </div>
-          <p class="chat__foot"><i class="fa-solid fa-hand-pointer"></i>Você revisa e confirma o envio no WhatsApp.</p>
+          <p class="chat__foot"><i class="ico ico--hand-pointer"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-hand-pointer"/></svg></i>Você revisa e confirma o envio no WhatsApp.</p>
         </div>
 
         <div class="side-card rv">
@@ -887,13 +898,13 @@
 
         <div aria-label="Canais de atendimento" class="channels rv" role="group">
           <a class="channel" href="https://wa.me/5527992249680?text=Ol%C3%A1%21%20Encontrei%20a%20ClickFocus%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." id="whatsapp-link" rel="noopener noreferrer" target="_blank">
-            <i aria-hidden="true" class="fa-brands fa-whatsapp"></i><div><strong>WhatsApp Business</strong><span>(27) 99224-9680</span></div><b aria-hidden="true" class="fa-solid fa-arrow-up-right"></b>
+            <i aria-hidden="true" class="ico ico--whatsapp"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-whatsapp"/></svg></i><div><strong>WhatsApp Business</strong><span>(27) 99224-9680</span></div><b aria-hidden="true" class="ico ico--arrow-up-right"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-arrow-up-right"/></svg></b>
           </a>
           <a class="channel" href="mailto:igorestevam1900@gmail.com" id="contact-email-link">
-            <i aria-hidden="true" class="fa-regular fa-envelope"></i><div><strong>E-mail</strong><span>igorestevam1900@gmail.com</span></div><b aria-hidden="true" class="fa-solid fa-arrow-up-right"></b>
+            <i aria-hidden="true" class="ico ico--envelope"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-envelope"/></svg></i><div><strong>E-mail</strong><span>igorestevam1900@gmail.com</span></div><b aria-hidden="true" class="ico ico--arrow-up-right"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-arrow-up-right"/></svg></b>
           </a>
           <div class="channel channel--static">
-            <i aria-hidden="true" class="fa-regular fa-clock"></i><div><strong>Horários de atendimento</strong><span id="contact-hours">Segunda a sexta, das 12h às 19h; sábado, das 11h às 14h (horário de Brasília). Domingos e feriados: sem horário fixo.</span></div>
+            <i aria-hidden="true" class="ico ico--clock"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-clock"/></svg></i><div><strong>Horários de atendimento</strong><span id="contact-hours">Segunda a sexta, das 12h às 19h; sábado, das 11h às 14h (horário de Brasília). Domingos e feriados: sem horário fixo.</span></div>
           </div>
         </div>
       </aside>
@@ -925,9 +936,9 @@
       </nav>
       <div aria-labelledby="footer-contact-title" class="ftr__col ftr__contact">
         <h2 class="ftr__title" id="footer-contact-title">Contato</h2>
-        <a href="https://wa.me/5527992249680?text=Ol%C3%A1%21%20Encontrei%20a%20ClickFocus%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i><span>(27) 99224-9680</span></a>
-        <a href="mailto:igorestevam1900@gmail.com"><i aria-hidden="true" class="fa-regular fa-envelope"></i><span>igorestevam1900@gmail.com</span></a>
-        <div class="ftr__hours"><i aria-hidden="true" class="fa-regular fa-clock"></i><span>Seg. a sex.: 12h às 19h<br/>Sábado: 11h às 14h<br/>Domingos e feriados: sem horário fixo</span></div>
+        <a href="https://wa.me/5527992249680?text=Ol%C3%A1%21%20Encontrei%20a%20ClickFocus%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="ico ico--whatsapp"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-whatsapp"/></svg></i><span>(27) 99224-9680</span></a>
+        <a href="mailto:igorestevam1900@gmail.com"><i aria-hidden="true" class="ico ico--envelope"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-envelope"/></svg></i><span>igorestevam1900@gmail.com</span></a>
+        <div class="ftr__hours"><i aria-hidden="true" class="ico ico--clock"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-clock"/></svg></i><span>Seg. a sex.: 12h às 19h<br/>Sábado: 11h às 14h<br/>Domingos e feriados: sem horário fixo</span></div>
       </div>
     </div>
   </div>
@@ -936,17 +947,17 @@
     <div class="ftr__bottom">
       <p>© 2026 ClickFocus. Todos os direitos reservados.</p>
       <p>Projetos do portfólio são demonstrativos.</p>
-      <a class="ftr__totop" href="#top">Voltar ao topo <i aria-hidden="true" class="fa-solid fa-arrow-up"></i></a>
+      <a class="ftr__totop" href="#top">Voltar ao topo <i aria-hidden="true" class="ico ico--arrow-up"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-arrow-up"/></svg></i></a>
     </div>
   </div>
 </footer>
 
 <!-- Barra de ação no celular -->
-<div class="dock" id="dock">
+<nav aria-label="Atalhos de contato" class="dock" id="dock">
   <a class="btn btn--primary dock__cta" href="#contato">Solicitar orçamento</a>
-  <a aria-label="Falar no WhatsApp" class="dock__wa" href="https://wa.me/5527992249680?text=Ol%C3%A1%21%20Encontrei%20a%20ClickFocus%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i></a>
-</div>
+  <a aria-label="Falar no WhatsApp" class="dock__wa" href="https://wa.me/5527992249680?text=Ol%C3%A1%21%20Encontrei%20a%20ClickFocus%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="ico ico--whatsapp"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-whatsapp"/></svg></i></a>
+</nav>
 
-<script defer="" src="assets/app.js?v=3"></script>
+<script defer="" src="assets/app.js?v=5"></script>
 </body>
 </html>
