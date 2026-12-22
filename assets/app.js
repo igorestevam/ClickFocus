@@ -607,9 +607,9 @@
     }
   });
 
-  /* ---------- Piloto: troca de acabamento da cozinha (modal Veio & Prumo) ----------
+  /* ---------- Troca de acabamento da cozinha (modal Veio & Prumo) ----------
      O acabamento novo nasce na porta marcada e se espalha em círculo, junto com a moldura.
-     Tudo desta experiência está aqui, em "Piloto da cozinha" no site.css e em assets/piloto/. */
+     Tudo desta experiência está aqui, em "Cozinha do cartão e do modal" no site.css e em assets/cozinha/. */
   const quotePick = { text: '', onChange: null };
   (() => {
     const box = $('#cozinha-troca');
@@ -624,10 +624,10 @@
     let running = null;
     let tracked = false;
 
-    // Sem a textura, fica a cor do acabamento (e não o ícone de imagem quebrada).
+    // Sem a imagem, fica a cor de fundo (e não o ícone de imagem quebrada).
     $$('.kit img, .kit-opt__sw img').forEach(img => img.addEventListener('error', () => img.remove()));
 
-    // As texturas só são baixadas quando o modal abre.
+    // As imagens só são baixadas quando o modal abre.
     $$('[data-project="veio"]').forEach(btn => btn.addEventListener('click', load));
     $$('[data-open-project="veio"]').forEach(media => media.addEventListener('click', load));
     function load() {
@@ -647,17 +647,24 @@
       current = btn;
       options.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       name.textContent = labelOf(btn);
-      stage.setAttribute('aria-label', 'Ilustração de uma cozinha planejada com acabamento em ' + labelOf(btn).toLowerCase());
+      stage.setAttribute('aria-label', 'Cozinha planejada com acabamento em ' + labelOf(btn).toLowerCase());
       frame.classList.add('is-open');
       if (!tracked) { tracked = true; trackEvent('previa-troca', { projeto: 'prumo' }); }
-      if (reduced || !to.animate) { settle(to); return; }
-      to.hidden = false;
-      to.classList.add('is-top');
-      running = to.animate(
-        [{ clipPath: 'circle(0% at 52.4% 20.5%)' }, { clipPath: 'circle(110% at 52.4% 20.5%)' }],
-        { duration: 350, easing: 'cubic-bezier(.4, 0, .2, 1)' }
-      );
-      running.onfinish = () => settle(to);
+      // A troca só começa com a imagem pronta, para não revelar um quadro vazio.
+      const img = $('img', to);
+      const reveal = () => {
+        if (current !== btn || !to.hidden) return;
+        if (reduced || !to.animate) { settle(to); return; }
+        to.hidden = false;
+        to.classList.add('is-top');
+        running = to.animate(
+          [{ clipPath: 'circle(0% at 57.2% 27.9%)' }, { clipPath: 'circle(110% at 57.2% 27.9%)' }],
+          { duration: 350, easing: 'cubic-bezier(.4, 0, .2, 1)' }
+        );
+        running.onfinish = () => settle(to);
+      };
+      if (!img || img.complete) reveal();
+      else ['load', 'error'].forEach(type => img.addEventListener(type, reveal, { once: true }));
     }));
 
     // A escolha só vai para o pedido por este botão, e pode ser removida no formulário.
