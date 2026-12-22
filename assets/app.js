@@ -29,7 +29,7 @@
     s.defer = true;
     s.src = 'https://cloud.umami.is/script.js';
     s.dataset.websiteId = UMAMI_WEBSITE_ID;
-    s.dataset.domains = 'clickfocusbr.vercel.app'; // só conta o site oficial (prévias e testes locais ficam de fora)
+    s.dataset.domains = 'clickfocus.com.br,www.clickfocus.com.br'; // só conta o site oficial (prévias e testes locais ficam de fora)
     document.head.append(s);
   }
   const trackEvent = (name, data) => { try { window.umami?.track(name, data); } catch (_) { /* medição nunca quebra o site */ } };

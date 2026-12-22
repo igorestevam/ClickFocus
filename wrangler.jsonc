@@ -1,0 +1,12 @@
+{
+  // Site estático da ClickFocus publicado no Cloudflare Workers (somente arquivos, sem código de servidor)
+  "name": "clickfocus",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // Necessário para o Cloudflare gerar prévias dos PRs (npx wrangler preview)
+  "previews": {}
+}

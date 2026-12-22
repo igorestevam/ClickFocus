@@ -9,5 +9,18 @@
       "source": "/links/",
       "destination": "/links.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "clickfocusbr.vercel.app"
+        }
+      ],
+      "destination": "https://clickfocus.com.br/$1",
+      "permanent": true
+    }
   ]
 }
