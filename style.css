@@ -1,3 +1,8 @@
+@font-face { font-family: 'Jost'; font-weight: 300 500; font-display: swap; src: url(assets/fonts/jost-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Só as letras do título e da marca, embutidas: a abertura depende delas na primeira pintura. */
+@font-face { font-family: 'Jost Topo'; font-weight: 300; font-display: block; src: url(data:font/woff2;base64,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) format('woff2'); }
+@font-face { font-family: 'Jost Topo'; font-weight: 400; font-display: block; src: url(data:font/woff2;base64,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) format('woff2'); }
 :root {
   --ink: #0C0C0C;
   --ink-2: #161616;
@@ -21,7 +26,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 100px no-repeat var(--paper); color: var(--ink); font: 400 16px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -51,7 +56,7 @@ p { margin: 0; }
 .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
 .logo__mark { width: 38px; height: 38px; flex: none; }
 .logo span { display: flex; flex-direction: column; line-height: 1; }
-.logo b { font: 400 21px/1 var(--f-head); letter-spacing: .28em; }
+.logo b { font: 400 21px/1 'Jost Topo', var(--f-head); letter-spacing: .28em; }
 .logo small { font-size: 9.5px; letter-spacing: .42em; text-transform: uppercase; color: var(--brass); margin-top: 5px; }
 .nav { display: flex; gap: 30px; margin-left: auto; }
 .nav a { font-size: 14px; text-decoration: none; color: rgba(255, 255, 255, .78); transition: color .2s; }
@@ -72,6 +77,7 @@ p { margin: 0; }
 .kicker span { width: 28px; height: 1px; background: currentColor; }
 .kicker--dark { color: var(--ink); }
 .hero h1 { font-size: clamp(44px, 6.6vw, 88px); font-weight: 300; letter-spacing: -.02em; line-height: 1; text-transform: uppercase; }
+.hero h1 { font-family: 'Jost Topo', var(--f-head); color: var(--paper); }
 .hero h1 em { font-weight: 400; }
 .lead { font-size: clamp(16px, 1.4vw, 18px); color: var(--mute); max-width: 52ch; }
 .hero .lead { color: rgba(255, 255, 255, .72); margin-top: 26px; }
@@ -83,7 +89,7 @@ p { margin: 0; }
 .proof span { font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .62); }
 
 .hero__media { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; aspect-ratio: 1 / 1.02; }
-.hm { margin: 0; position: relative; overflow: hidden; border-radius: 3px; background: var(--ink-3); }
+.hm { margin: 0; position: relative; overflow: hidden; border-radius: 3px; background: var(--ink); }
 .hm img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .hm:hover img { transform: scale(1.04); }
 .hm--a { grid-row: 1 / 3; }
@@ -234,7 +240,7 @@ details p { padding: 0 40px 22px 0; color: var(--mute); }
   .burger { display: block; }
   .hero__grid, .quote, .faq { grid-template-columns: 1fr; }
   .hero__media { aspect-ratio: 4 / 3.4; }
-  .stamp { left: auto; right: 14px; top: -30px; width: 88px; height: 88px; }
+  .stamp { left: auto; right: 72px; top: -30px; width: 88px; height: 88px; }
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; }
   .perks { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
@@ -323,3 +329,13 @@ details p { padding: 0 40px 22px 0; color: var(--mute); }
   .tst__count { margin-right: auto; }
   .footer__info { flex-direction: column; }
 }
+
+/* ===== Abertura "Ponto de prumo" (o roteiro está no index.html, logo depois do topo) =====
+   .ab: escondido até a animação assumir. .ab-on: abertura em andamento. */
+.ab body, .ab-on body { background: var(--ink); }
+.ab .header__in, .ab .hero::before, .ab .hero .kicker, .ab .h1-t, .ab .h1-ponto, .ab .hero .lead, .ab .hero__actions, .ab .proof, .ab .stamp, .ab .wa-float, .ab .strip, .ab .stats { opacity: 0; }
+.ab .wa-float, .ab-on .wa-float { transition: none; }
+@media (min-width: 981px) { .ab .hm { visibility: hidden; } }
+.prumo { position: absolute; top: 0; z-index: 2; pointer-events: none; will-change: transform; }
+.prumo i { position: absolute; left: calc(50% - .5px); top: 0; width: 1px; background: var(--brass); }
+.prumo svg { position: absolute; left: 0; bottom: 0; display: block; fill: var(--brass); }

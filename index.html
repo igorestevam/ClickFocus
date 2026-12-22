@@ -26,20 +26,32 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0C0C0C">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 <link href="style.css" rel="stylesheet">
 <link href="acabamentos.css" rel="stylesheet">
+<script>
+/* Abertura: só na primeira entrada da sessão, pelo topo. "?abertura" na URL força a exibição (para testar ou gravar). */
+(function (d) {
+  try {
+    var forca = /[?&]abertura\b/.test(location.search), n = performance.getEntriesByType('navigation')[0];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || d.hidden || !d.fonts || !Element.prototype.animate) return;
+    if (!forca && (location.hash || (n && n.type !== 'navigate') || sessionStorage.getItem('prumo-abertura'))) return;
+    sessionStorage.setItem('prumo-abertura', '1');
+    d.documentElement.classList.add('ab');
+    setTimeout(function () { d.documentElement.classList.remove('ab'); }, 4000); // se algo falhar, a página aparece
+  } catch (e) {}
+})(document);
+</script>
 </head>
 <body>
 
 <header class="header" id="topo">
   <div class="wrap header__in">
     <a class="logo" href="#topo" aria-label="Prumo Planejados, início">
-      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 36V4h13a9 9 0 0 1 0 18H9" fill="none" stroke="#BE955C" stroke-width="1.8"/><path d="M13.5 36V14M17 36V18M20.5 36V22M24 36V26" stroke="#BE955C" stroke-width="1.2"/><path d="M31 36V20" stroke="#fff" stroke-width="1.8"/></svg>
+      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 36V4h13a9 9 0 0 1 0 18H9" fill="none" stroke="#BE955C" stroke-width="1.8"/><path d="M13.5 36V14M17 36V18M20.5 36V22M24 36V26" stroke="#BE955C" stroke-width="1.2"/><path d="M31 36V20" stroke="#F3F1EC" stroke-width="1.8"/></svg>
       <span><b>PRUMO</b><small>Móveis planejados</small></span>
     </a>
     <nav class="nav" aria-label="Navegação principal">
@@ -68,7 +80,7 @@
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <p class="kicker"><span></span>Móveis planejados · projeto, fábrica e montagem</p>
-        <h1>Seu ambiente,<br><em>no milímetro.</em></h1>
+        <h1><span class="h1-t">Seu ambiente,</span><br><em><span class="h1-t">no milímetro</span><span class="h1-ponto">.</span></em></h1>
         <p class="lead">Cozinhas, dormitórios, closets e salas desenhados para a sua planta. Você vê tudo em 3D, aprova e só então a gente produz e monta.</p>
         <div class="hero__actions">
           <a class="btn btn--wa btn--lg" href="#orcamento"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pedir orçamento no WhatsApp</a>
@@ -113,6 +125,106 @@
       <div class="stat"><b><span data-count="5">5</span> anos</b><span>de garantia por escrito</span></div>
     </div>
   </section>
+
+  <script>
+  /* Abertura "Ponto de prumo": o fio desce até o ponto de "MILÍMETRO." e a frase aparece em torno dele.
+     Fica aqui, e não no app.js, para começar já na primeira pintura. Tempos em segundos, contados dela. */
+  (function (d) {
+    var raiz = d.documentElement;
+    if (!raiz.classList.contains('ab')) return;
+    var $ = function (s) { return d.querySelector(s); }, $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
+    var hero = $('.hero'), ponto = $('.h1-ponto'), grande = matchMedia('(min-width: 981px)').matches;
+    var L = grande ? 8 : 6, A = grande ? 16 : 12; // peso, em px
+    var anims = [], fim = false, largura = innerWidth, prumo, descida;
+
+    var anima = function (el, quadros, de, ate, curva, pseudo) {
+      if (!el) return;
+      var a = el.animate(quadros, { delay: de * 1000, duration: (ate - de) * 1000, easing: 'cubic-bezier(' + curva + ')', fill: 'both', pseudoElement: pseudo });
+      anims.push(a);
+      return a;
+    };
+    var surge = function (el, de, ate, curva, pseudo) { return anima(el, [{ opacity: 0 }, { opacity: 1 }], de, ate, curva, pseudo); };
+
+    // Centro da tinta do ponto, pelas medidas da própria Jost (em unidades de 1000 por em)
+    var alvo = function () {
+      var r = ponto.getBoundingClientRect(), h = hero.getBoundingClientRect(), em = parseFloat(getComputedStyle(ponto).fontSize) / 1000;
+      var dpr = window.devicePixelRatio || 1, x = r.left - h.left + 150 * em;
+      return { x: Math.round((x - .5) * dpr) / dpr + .5, y: r.top - h.top + r.height * 0.7405 - 40 * em };
+    };
+    var posiciona = function () {
+      var p = alvo();
+      prumo.style.left = p.x - L / 2 + 'px';
+      prumo.style.height = p.y + 'px';
+      var q = [{ transform: 'translateY(' + -p.y + 'px)' }, { transform: 'none' }];
+      if (descida) descida.effect.setKeyframes(q);
+      return q;
+    };
+
+    var gestos = ['pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown', 'orientationchange'];
+    var termina = function () {
+      if (fim) return;
+      fim = true;
+      raiz.classList.remove('ab');
+      anims.forEach(function (a) { a.cancel(); });
+      if (prumo) prumo.remove();
+      gestos.forEach(function (g) { removeEventListener(g, termina, true); });
+      removeEventListener('resize', aoMudar);
+      d.removeEventListener('visibilitychange', termina);
+      d.fonts.removeEventListener && d.fonts.removeEventListener('loadingdone', realinha);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { raiz.classList.remove('ab-on'); }); });
+    };
+    var aoMudar = function () { if (innerWidth !== largura) termina(); };
+    var realinha = function () { if (!fim && prumo) posiciona(); };
+
+    var comeca = function () {
+      if (fim) return;
+      raiz.classList.add('ab-on');
+      prumo = d.createElement('div');
+      prumo.className = 'prumo';
+      prumo.setAttribute('aria-hidden', 'true');
+      prumo.style.width = L + 'px';
+      prumo.innerHTML = '<i style="height:calc(100% - ' + (A - 1) + 'px)"></i><svg width="' + L + '" height="' + A + '" viewBox="0 0 8 16"><path d="M3 0h2v2h1.2A1.8 1.8 0 0 1 8 3.8V9L4 16 0 9V3.8A1.8 1.8 0 0 1 1.8 2H3z"/></svg>';
+      hero.appendChild(prumo);
+
+      var suave = '.2,0,.2,1';
+      surge($('.header__in'), 0, .32, suave);
+      descida = anima(prumo, posiciona(), grande ? .06 : .14, .62, '.42,0,.22,1');
+      anima(prumo, [{ opacity: 1 }, { opacity: 0 }], .62, .78, '.33,0,.67,1');
+      surge(ponto, .62, .78, '.33,0,.67,1');
+      surge($('.hero .kicker'), .78, 1.06, suave);
+      surge(hero, .78, 1.06, suave, '::before');
+      $$('.h1-t').forEach(function (t) { surge(t, .8, 1.18, '.16,1,.3,1'); });
+      anima($('.hero .lead'), [{ opacity: 0, transform: 'translateY(' + (grande ? 6 : 4) + 'px)' }, { opacity: 1, transform: 'none' }], 1.02, 1.36, '.22,1,.36,1');
+      ['.hero__actions', '.proof', '.wa-float', '.strip', '.stats'].forEach(function (s) { surge($(s), 1.12, 1.44, suave); });
+      if (grande) {
+        // As fotos não se movem: a do abajur acende por igual e as outras se revelam de baixo para cima,
+        // contando só a parte que aparece na tela.
+        var recolhe = function (sel, de, ate) {
+          var f = $(sel), r = f.getBoundingClientRect(), v = Math.max(0, Math.min(r.height, innerHeight - r.top));
+          anima(f, [{ clipPath: 'inset(' + v + 'px 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], de, ate, '.4,0,.2,1');
+        };
+        surge($('.hm--c'), .66, 1.48, '.3,0,.24,1');
+        recolhe('.hm--b', .84, 1.76);
+        recolhe('.hm--a', .98, 1.9);
+        surge($('.stamp'), 1.52, 1.9, '.25,0,.25,1');
+      } else surge($('.stamp'), 1.12, 1.44, suave);
+
+      raiz.classList.remove('ab'); // daqui em diante quem esconde são as próprias animações
+      Promise.all(anims.map(function (a) { return a.finished; })).then(termina, function () {});
+    };
+
+    gestos.forEach(function (g) { addEventListener(g, termina, { capture: true, passive: true }); });
+    addEventListener('resize', aoMudar);
+    d.addEventListener('visibilitychange', termina);
+    d.fonts.addEventListener && d.fonts.addEventListener('loadingdone', realinha);
+    // A letra do título vem embutida no CSS. Se mesmo assim não estiver pronta, mostra o topo final.
+    var espera = setTimeout(termina, 250);
+    Promise.all([d.fonts.load('300 40px "Jost Topo"'), d.fonts.load('400 40px "Jost Topo"')]).then(function (f) {
+      clearTimeout(espera);
+      if (f[0].length && f[1].length) comeca(); else termina();
+    }, termina);
+  })(document);
+  </script>
 
   <!-- ACABAMENTOS: arraste e o ambiente inteiro troca de acabamento -->
   <section class="fx" id="acabamentos" aria-labelledby="fx-title" tabindex="-1">
@@ -401,7 +513,7 @@
 <footer class="footer">
   <div class="wrap footer__in">
     <a class="logo logo--light" href="#topo" aria-label="Prumo Planejados, voltar ao topo">
-      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 36V4h13a9 9 0 0 1 0 18H9" fill="none" stroke="#BE955C" stroke-width="1.8"/><path d="M13.5 36V14M17 36V18M20.5 36V22M24 36V26" stroke="#BE955C" stroke-width="1.2"/><path d="M31 36V20" stroke="#fff" stroke-width="1.8"/></svg>
+      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 36V4h13a9 9 0 0 1 0 18H9" fill="none" stroke="#BE955C" stroke-width="1.8"/><path d="M13.5 36V14M17 36V18M20.5 36V22M24 36V26" stroke="#BE955C" stroke-width="1.2"/><path d="M31 36V20" stroke="#F3F1EC" stroke-width="1.8"/></svg>
       <span><b>PRUMO</b><small>Móveis planejados</small></span>
     </a>
     <nav aria-label="Rodapé"><a href="#projetos">Projetos</a><a href="#diferenciais">Diferenciais</a><a href="#como-funciona">Como funciona</a><a href="#orcamento">Orçamento</a></nav>
