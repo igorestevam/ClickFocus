@@ -333,9 +333,12 @@
       <article class="proj proj--veio">
         <div class="proj__media" data-open-project="veio">
           <div aria-hidden="true" class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>2 modelos de marcenaria</em></div>
-            <div class="shot shot--cozinha">
-              <div class="kit"><img alt="" decoding="async" height="560" loading="lazy" src="assets/cozinha/carvalho-cartao.webp" width="840"/></div>
-              <span class="kit-frame"><i></i><i></i><i></i><i></i></span>
+            <div class="shot shot--veio shot--split">
+              <div class="shot__nav"><b>Veio</b><span><i>Ambientes</i><i>Projetos</i><i>Orçamento</i></span></div>
+              <div class="shot__hero">
+                <div class="shot__copy"><p class="shot__k">Marcenaria sob medida</p><p class="shot__h">Móveis sob medida, feitos para durar gerações.</p><span class="shot__cta">Pedir orçamento</span></div>
+                <div class="shot__cab"><i></i><i></i><i></i><b></b></div>
+              </div>
             </div>
           </div>
         </div>
@@ -343,12 +346,12 @@
           <span class="proj__num">02 — 06</span>
           <p class="proj__tag">Marcenaria · 2 modelos</p>
           <h3 class="proj__title">Veio &amp; Prumo</h3>
-          <p class="proj__desc">Troque o acabamento da cozinha e compare dois modelos: a Veio, acolhedora em tons de madeira, e a Prumo, sofisticada em preto e dourado.</p>
-          <ul class="proj__chips"><li>Troca de acabamento</li><li>2 modelos para escolher</li><li>Orçamento no WhatsApp</li></ul>
+          <p class="proj__desc">Duas propostas para marcenarias: a Veio, acolhedora em tons de madeira, e a Prumo, sofisticada em preto e dourado, com galeria de projetos e orçamento direto no WhatsApp.</p>
+          <ul class="proj__chips"><li>2 modelos para escolher</li><li>Galeria de projetos</li><li>Orçamento no WhatsApp</li></ul>
           <div class="proj__actions">
-            <button aria-haspopup="dialog" class="btn btn--solid" data-project="veio" type="button">Trocar o acabamento</button>
+            <button aria-haspopup="dialog" class="btn btn--solid" data-project="veio" type="button">Escolher modelo</button>
           </div>
-          <p class="proj__note">Prévia ilustrativa. Os dois modelos aparecem logo abaixo da cozinha.</p>
+          <p class="proj__note">Clique para ver os dois modelos.</p>
         </div>
       </article>
 
@@ -522,27 +525,7 @@
   <div class="modal__dialog modal__dialog--wide">
     <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="ico ico--xmark"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-xmark"/></svg></i></button>
     <p class="proj__tag">Marcenaria e móveis planejados</p>
-    <h3 class="modal__title" id="project-title-veio">Troque o acabamento da cozinha</h3>
-    <div class="kitchen" id="cozinha-troca">
-      <div aria-label="Cozinha planejada com acabamento em carvalho" class="kitchen__stage" role="img">
-        <div class="kit" data-finish="carvalho"><img alt="" data-src="assets/cozinha/carvalho.webp" decoding="async" height="800" width="1200"/></div>
-        <div class="kit" data-finish="nogueira" hidden=""><img alt="" data-src="assets/cozinha/nogueira.webp" decoding="async" height="800" width="1200"/></div>
-        <div class="kit" data-finish="grafite" hidden=""><img alt="" data-src="assets/cozinha/grafite.webp" decoding="async" height="800" width="1200"/></div>
-        <span class="kit-frame"><i></i><i></i><i></i><i></i></span>
-      </div>
-      <div class="kitchen__side">
-        <p aria-live="polite" class="kitchen__name">Carvalho</p>
-        <div aria-label="Acabamento da cozinha" class="kitchen__opts" role="group">
-          <button aria-pressed="true" class="kit-opt" data-pick="carvalho" type="button"><span aria-hidden="true" class="kit-opt__sw kit--carvalho"><img alt="" data-src="assets/cozinha/amostra-carvalho.webp" decoding="async" height="80" width="240"/></span><span class="kit-opt__n">Carvalho</span></button>
-          <button aria-pressed="false" class="kit-opt" data-pick="nogueira" type="button"><span aria-hidden="true" class="kit-opt__sw kit--nogueira"><img alt="" data-src="assets/cozinha/amostra-nogueira.webp" decoding="async" height="80" width="240"/></span><span class="kit-opt__n">Nogueira</span></button>
-          <button aria-pressed="false" class="kit-opt" data-pick="grafite" type="button"><span aria-hidden="true" class="kit-opt__sw kit--grafite"><img alt="" data-src="assets/cozinha/amostra-grafite.webp" decoding="async" height="80" width="240"/></span><span class="kit-opt__n">Grafite fosco</span></button>
-        </div>
-        <p class="text">No site da Prumo, seu cliente escolhe o acabamento e leva a escolha para o orçamento.</p>
-        <a class="btn btn--primary kitchen__cta" data-close-modal="" data-kitchen-quote="" href="#contato">Quero um site com essa troca</a>
-        <p class="small">Imagem ilustrativa para comparar tons.</p>
-      </div>
-    </div>
-    <h4 class="chooser__title">Escolha o modelo que quer ver</h4>
+    <h3 class="modal__title" id="project-title-veio">Escolha o modelo que quer ver</h3>
     <p class="text chooser__intro">Dois estilos diferentes para o mesmo tipo de negócio. Os dois mostram os projetos, explicam os diferenciais e levam o cliente direto para o orçamento no WhatsApp.</p>
     <div class="chooser">
       <article class="choice choice--veio">
@@ -884,10 +867,6 @@
         <div class="field">
           <label class="field__label" for="cf-message">Conte sobre o seu negócio <small>(opcional)</small></label>
           <textarea class="field__input field__input--area" id="cf-message" name="message" placeholder="Ex.: tenho uma arena com 3 quadras e quero mostrar aulas e horários, e receber agendamentos pelo WhatsApp."></textarea>
-        </div>
-        <div class="form__pick" hidden="" id="form-pick">
-          <p><small>Incluído na mensagem</small><span id="form-pick-text"></span></p>
-          <button aria-label="Remover esta linha da mensagem" id="form-pick-remove" type="button">Remover</button>
         </div>
         <div aria-live="polite" class="form__feedback" id="contact-feedback" role="status"></div>
         <div class="form__submit">
