@@ -1051,49 +1051,14 @@ a.channel:hover > b { color: var(--lilac); transform: translate(3px, -3px); }
 .shot__mosaic i:nth-child(2) { background: repeating-linear-gradient(90deg, #8A6A44 0 .8cqw, #5A432A .8cqw 1.1cqw); }
 .shot__mosaic i:nth-child(3) { background: linear-gradient(135deg, #BE955C, #6B4E2E); }
 
+/* Card: metade Veio, metade Prumo */
+.shot--split { position: relative; }
+.shot--split::after { content: '2 modelos'; position: absolute; right: 3cqw; top: 9cqw; z-index: 3; padding: 1.2cqw 2.4cqw; border-radius: 999px; background: #0C0C0C; color: #BE955C; font: 600 1.7cqw/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 0 0 .3cqw #BE955C; }
 .choice--veio .btn--solid { background: #C48D57; color: #2A1F17; }
 .choice--prumo .btn--solid { background: #BE955C; color: #0C0C0C; }
 .chooser__ctas .btn { max-width: 100%; height: auto; min-height: var(--bh, 52px); padding-block: 14px; white-space: normal; text-align: center; line-height: 1.3; }
 @media (max-width: 560px) { .chooser__ctas .btn { width: 100%; padding-inline: 20px; font-size: .95rem; } }
 .modal__dialog--wide > .proj__tag { padding-right: 52px; }
-
-/* ---------- Cozinha do cartão e do modal Veio & Prumo ----------
-   Cada acabamento é uma imagem inteira, com a luz e os reflexos já certos. */
-.kit { position: absolute; inset: 0; background: #DDD6CB; }
-.kit--carvalho { --k-wood: #C9A173; }
-.kit--nogueira { --k-wood: #5F4030; }
-.kit--grafite { --k-wood: #3C3D40; }
-.kit img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.kit img, .kit-opt__sw img { object-fit: cover; color: transparent; }
-.kit.is-top { z-index: 1; will-change: clip-path; }
-.kit-frame { position: absolute; z-index: 2; left: 51.4%; top: 11.6%; width: 11.6%; height: 32.6%; pointer-events: none; transition: left .35s, top .35s, width .35s, height .35s; transition-timing-function: cubic-bezier(.4, 0, .2, 1); }
-.kit-frame.is-open { left: 2%; top: 3%; width: 96%; height: 94%; }
-.kit-frame i { position: absolute; width: clamp(14px, 3.4%, 22px); aspect-ratio: 1; border: 0 solid var(--violet); filter: drop-shadow(0 0 1px #fff); }
-.kit-frame:not(.is-open) i { width: clamp(9px, 24%, 18px); }
-.kit-frame i:nth-child(1) { left: 0; top: 0; border-width: 3px 0 0 3px; }
-.kit-frame i:nth-child(2) { right: 0; top: 0; border-width: 3px 3px 0 0; }
-.kit-frame i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 3px 3px; }
-.kit-frame i:nth-child(4) { right: 0; bottom: 0; border-width: 0 3px 3px 0; }
-
-.kitchen { display: grid; gap: 20px; margin-top: 20px; }
-.kitchen__stage { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-sm); background: #E9DFCF; }
-.kitchen__side { display: grid; gap: 14px; align-content: center; }
-.kitchen__name { font: 600 clamp(1.7rem, 3vw, 2.4rem)/1.05 var(--f-display); letter-spacing: -.04em; color: #E9C99B; }
-.kitchen__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.kit-opt { display: grid; gap: 8px; align-content: start; min-height: 76px; padding: 6px 6px 10px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: rgba(255, 255, 255, .03); color: var(--text); font: 600 .84rem/1.2 var(--f-display); text-align: center; cursor: pointer; transition: border-color .2s, background .2s; }
-.kit-opt:hover { border-color: rgba(233, 201, 155, .6); }
-.kit-opt[aria-pressed="true"] { border-color: #F2E7DB; background: #F2E7DB; color: #15100C; }
-.kit-opt[aria-pressed="true"] .kit-opt__sw::after { content: '✓'; position: absolute; right: 4px; top: 4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #F2E7DB; color: #15100C; font-size: .75rem; line-height: 1; }
-.kit-opt__sw { position: relative; display: block; height: 34px; overflow: hidden; border-radius: 8px; background: var(--k-wood); }
-.kit-opt__sw img { width: 100%; height: 100%; }
-.kitchen__cta { justify-self: start; }
-.chooser__title { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line-2); font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.035em; }
-@media (min-width: 820px) { .kitchen { grid-template-columns: 1.5fr 1fr; gap: 32px; } }
-@media (max-width: 560px) { .kitchen__cta { width: 100%; } }
-
-.form__pick { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 8px 12px 16px; border: 1px solid var(--violet-line); border-radius: var(--r-sm); background: var(--violet-soft); font-size: .92rem; line-height: 1.5; }
-.form__pick small { display: block; color: var(--lilac); font-size: .8rem; }
-.form__pick button { flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--lilac); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ---------- Mosco Torrefação ---------- */
 .proj--mosco { --p-bg: #2A1810; --p-fg: #F4ECDF; --p-muted: rgba(244, 236, 223, .66); --p-ac: #D9A36A; --p-line: rgba(217, 163, 106, .3); box-shadow: inset 0 0 0 1px rgba(217, 163, 106, .2); }

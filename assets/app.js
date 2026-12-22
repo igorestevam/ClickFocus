@@ -607,73 +607,6 @@
     }
   });
 
-  /* ---------- Troca de acabamento da cozinha (modal Veio & Prumo) ----------
-     O acabamento novo nasce na porta marcada e se espalha em círculo, junto com a moldura.
-     Tudo desta experiência está aqui, em "Cozinha do cartão e do modal" no site.css e em assets/cozinha/. */
-  const quotePick = { text: '', onChange: null };
-  (() => {
-    const box = $('#cozinha-troca');
-    if (!box) return;
-    const stage = $('.kitchen__stage', box);
-    const frame = $('.kit-frame', stage);
-    const name = $('.kitchen__name', box);
-    const layers = $$('[data-finish]', stage);
-    const options = $$('[data-pick]', box);
-    const labelOf = btn => $('.kit-opt__n', btn).textContent;
-    let current = options.find(b => b.getAttribute('aria-pressed') === 'true');
-    let running = null;
-    let tracked = false;
-
-    // Sem a imagem, fica a cor de fundo (e não o ícone de imagem quebrada).
-    $$('.kit img, .kit-opt__sw img').forEach(img => img.addEventListener('error', () => img.remove()));
-
-    // As imagens só são baixadas quando o modal abre.
-    $$('[data-project="veio"]').forEach(btn => btn.addEventListener('click', load));
-    $$('[data-open-project="veio"]').forEach(media => media.addEventListener('click', load));
-    function load() {
-      tracked = false;
-      $$('img[data-src]', box).forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
-    }
-
-    function settle(layer) {
-      running = null;
-      layers.forEach(l => { l.hidden = l !== layer; l.classList.remove('is-top'); });
-    }
-    options.forEach(btn => btn.addEventListener('click', () => {
-      if (btn === current) return;
-      const from = layers.find(l => l.dataset.finish === current.dataset.pick);
-      const to = layers.find(l => l.dataset.finish === btn.dataset.pick);
-      if (running) { running.onfinish = null; running.cancel(); settle(from); }
-      current = btn;
-      options.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      name.textContent = labelOf(btn);
-      stage.setAttribute('aria-label', 'Cozinha planejada com acabamento em ' + labelOf(btn).toLowerCase());
-      frame.classList.add('is-open');
-      if (!tracked) { tracked = true; trackEvent('previa-troca', { projeto: 'prumo' }); }
-      // A troca só começa com a imagem pronta, para não revelar um quadro vazio.
-      const img = $('img', to);
-      const reveal = () => {
-        if (current !== btn || !to.hidden) return;
-        if (reduced || !to.animate) { settle(to); return; }
-        to.hidden = false;
-        to.classList.add('is-top');
-        running = to.animate(
-          [{ clipPath: 'circle(0% at 57.2% 27.9%)' }, { clipPath: 'circle(110% at 57.2% 27.9%)' }],
-          { duration: 350, easing: 'cubic-bezier(.4, 0, .2, 1)' }
-        );
-        running.onfinish = () => settle(to);
-      };
-      if (!img || img.complete) reveal();
-      else ['load', 'error'].forEach(type => img.addEventListener(type, reveal, { once: true }));
-    }));
-
-    // A escolha só vai para o pedido por este botão, e pode ser removida no formulário.
-    $('[data-kitchen-quote]', box).addEventListener('click', () => {
-      quotePick.text = `Gostei da troca de acabamento da Prumo (${labelOf(current)})`;
-      quotePick.onChange?.();
-    });
-  })();
-
   /* ---------- FAQ ---------- */
   const faqTriggers = $$('.faq__trigger');
   faqTriggers.forEach(btn => btn.addEventListener('click', () => {
@@ -734,7 +667,6 @@
       line('Negócio', 'business'),
       line('Ramo', 'segment'),
       line('Projeto', 'projectType'),
-      quotePick.text,
       line('Sobre', 'message')
     ].filter(Boolean).join('\n');
   }
@@ -751,20 +683,6 @@
   form?.addEventListener('input', updatePreview);
   form?.addEventListener('change', updatePreview);
   updatePreview();
-
-  const pickBox = $('#form-pick');
-  if (form && pickBox) {
-    quotePick.onChange = () => {
-      pickBox.hidden = !quotePick.text;
-      $('#form-pick-text').textContent = quotePick.text;
-      updatePreview();
-    };
-    $('#form-pick-remove').addEventListener('click', () => {
-      quotePick.text = '';
-      quotePick.onChange();
-      $('#cf-message').focus({ preventScroll: true });
-    });
-  }
 
   function notify(message, type) {
     feedback.textContent = message;
