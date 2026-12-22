@@ -47,8 +47,10 @@
 
   /* Abre o WhatsApp com a mensagem pronta */
   const WHATSAPP = '5527992249680';
+  // Vai no fim de toda mensagem: quem recebe sabe de qual site veio, e quem envia sabe com quem está falando.
+  const WHATSAPP_ORIGIN = '\n\n(Enviado pelo site da Prumo, criado pela ClickFocus)';
   const openWhats = (msg) => {
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg + WHATSAPP_ORIGIN), '_blank', 'noopener');
   };
 
   /* Filtro da galeria */
@@ -95,7 +97,7 @@
     if (form.acab && form.acab.value !== 'Ainda não sei') lines.push(`Acabamento: ${form.acab.value}`);
     return lines.join('\n');
   };
-  const refresh = () => { preview.textContent = buildMsg(); };
+  const refresh = () => { preview.textContent = buildMsg() + WHATSAPP_ORIGIN; };
   form.addEventListener('input', refresh);
   form.addEventListener('change', refresh);
   refresh();
