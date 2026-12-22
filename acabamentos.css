@@ -75,3 +75,39 @@
 .fx__sw { transition: border-color .25s, background-color .6s ease, color .6s ease; }
 .fx__arrow { transition: transform .25s var(--ease), background-color .6s ease, color .6s ease; }
 .fx__photo { transition: background-color .6s ease; }
+
+/* ---- Computador: foto, setas e acabamentos cabem juntos na tela, mesmo em notebook baixo ----
+   A altura da foto sai da altura da janela: cabeçalho (72) + respiro + foto + linha dos acabamentos. */
+@media (min-width: 981px) {
+  .fx {
+    --fx-pad: clamp(18px, 9svh - 32px, 96px);
+    --fx-foto: max(280px, 100svh - 72px - var(--fx-pad) - 80px);
+    padding-top: var(--fx-pad); scroll-margin-top: -12px;
+  }
+  .fx__grid { grid-template-columns: minmax(0, 1fr) min(58%, var(--fx-foto) * 1.5); grid-template-areas: "head stage" "body stage" "body nav"; column-gap: clamp(28px, 4vw, 64px); }
+  .fx__name { font-size: clamp(44px, min(6.2vw, 13svh), 92px); }
+  .fx__desc { margin-top: clamp(12px, 2.4svh, 22px); }
+  .fx__match { margin-top: clamp(8px, 1.6svh, 14px); }
+  .fx__body .btn { margin-top: clamp(14px, 3svh, 28px); }
+
+  .fx__arrow { top: 50%; bottom: auto; margin-top: -24px; }
+  .fx__arrow--prev { left: 14px; }
+  .fx__arrow--next { right: 14px; }
+  .fx__open { position: absolute; left: 50%; bottom: 14px; z-index: 3; margin: 0; transform: translateX(-50%); border-color: transparent; background: var(--fx-bg); white-space: nowrap; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6); }
+  .fx__hint { bottom: 74px; }
+  .fx__erro { top: 14px; right: auto; left: 50%; margin: 0; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: var(--fx-bg); color: var(--fx-ink); white-space: nowrap; }
+
+  .fx__nav { container-type: inline-size; flex-wrap: nowrap; justify-content: space-between; gap: 6px; margin-top: 14px; }
+  .fx__sw { gap: 8px; padding: 0 12px 0 6px; font-size: 13.5px; white-space: nowrap; }
+  .fx__sw i { flex: none; width: 30px; height: 30px; }
+
+  /* A seção já tem o próprio botão de WhatsApp; o flutuante cobriria os acabamentos. */
+  .wa-float { transition: transform .25s var(--ease), background .2s, opacity .25s, visibility .25s; }
+  .wa-float.is-off { opacity: 0; visibility: hidden; }
+}
+@media (min-width: 981px) {
+  @container (max-width: 612px) {
+    .fx__sw { gap: 6px; padding: 0 9px 0 5px; font-size: 13px; }
+    .fx__sw i { width: 22px; height: 22px; }
+  }
+}

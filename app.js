@@ -284,6 +284,12 @@
         .fromTo([word, nameEl], { xPercent: 24 * dir }, { xPercent: 0, autoAlpha: 1, duration: .5, ease: 'power3.out', stagger: .05, immediateRender: false }, .3);
     };
 
+    // no computador, o WhatsApp flutuante sai da frente enquanto a seção ocupa o meio da tela
+    const flutua = $('.wa-float');
+    if (flutua && 'IntersectionObserver' in window) {
+      new IntersectionObserver(es => flutua.classList.toggle('is-off', es[es.length - 1].isIntersecting), { rootMargin: '-50% 0px -50% 0px' }).observe(fx);
+    }
+
     openBtn.hidden = false;
     openBtn.addEventListener('click', () => {
       if (!tipo) tipo = ext();
