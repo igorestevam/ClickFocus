@@ -9,7 +9,7 @@
 
 # ClickFocus — site oficial e portfólio
 
-A **ClickFocus** é uma iniciativa especializada na criação de landing pages para pequenos e médios negócios. Este repositório reúne o site institucional, a apresentação dos serviços e as prévias de cinco projetos demonstrativos.
+A **ClickFocus** é uma iniciativa especializada na criação de landing pages para pequenos e médios negócios. Este repositório reúne o site institucional, a apresentação dos serviços e as prévias dos projetos demonstrativos.
 
 **Tom dos textos:** o público é formado por donos de negócio que não são da área de tecnologia. Os textos evitam jargão ("copy", "mobile-first", "briefing" etc.) e explicam em uma frase os termos inevitáveis, como domínio e hospedagem.
 
@@ -40,12 +40,13 @@ A página demonstra na prática o conceito da marca — atenção onde importa:
 | Projeto | Conceito visual | Demonstração |
 | --- | --- | --- |
 | **Solare Beach Tennis** | Arena de beach tennis: areia, azul-marinho e laranja | pasta `../solare-beach-tennis` (publicar no Vercel) |
+| **SALTA Beach Tennis** | Segundo modelo de beach tennis: azul-petróleo, marfim e verde-limão, com fotos grandes | repositório `salta-beach-tennis` (https://salta-beach-tennis.vercel.app) |
 | **Veio Marcenaria** | Marcenaria sob medida: madeira, verde musgo e café | pasta `../veio-marcenaria` (publicar no Vercel) |
 | **Serena Estética** | Marfim, areia, verde-sálvia e dourado discreto | [Ver site](https://serena-glow-appointments.vercel.app/) |
 | **Black Crown Barber Studio** | Barbearia premium, preto e dourado | [Ver site](https://black-crown-ten.vercel.app/) |
 | **VOLT Training Club** | Academia, preto e vermelho | [Ver site](https://volt-training-club.vercel.app/) |
 
-> **Transparência:** Solare, Veio, Serena, Black Crown e VOLT são **marcas fictícias** criadas como projetos de portfólio. Não são clientes atendidos, não representam casos de sucesso comercial e não comprovam resultados de marketing. As prévias na ClickFocus são ilustrativas.
+> **Transparência:** Solare, SALTA, Veio, Serena, Black Crown e VOLT são **marcas fictícias** criadas como projetos de portfólio. Não são clientes atendidos, não representam casos de sucesso comercial e não comprovam resultados de marketing. As prévias na ClickFocus são ilustrativas.
 
 ### Links das demonstrações Solare e Veio
 

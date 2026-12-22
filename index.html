@@ -32,6 +32,7 @@
 <!-- Fontes usadas só nas miniaturas do portfólio: carregam sem bloquear a página -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Jost:wght@300;400&amp;family=Manrope:wght@500;600&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&amp;text=Mosco%20Torrefa%C3%A7%C3%A3o&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;text=S%C3%B3%20maisu.&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
 <link href="assets/site.css?v=4" rel="stylesheet"/>
 <script>
   document.documentElement.classList.add('js');
@@ -306,8 +307,8 @@
 
       <article class="proj proj--solare">
         <div class="proj__media" data-open-project="solare">
-          <div aria-hidden="true" class="browser"><div class="browser__bar"><span></span><span></span><span></span><em data-demo-host="solare">solare-beach-tennis</em></div>
-            <div class="shot shot--solare">
+          <div aria-hidden="true" class="browser"><div class="browser__bar"><span></span><span></span><span></span><em>2 modelos de beach tennis</em></div>
+            <div class="shot shot--solare shot--split">
               <div class="shot__nav"><b>Solare</b><span><i>Aulas</i><i>Horários</i><i>Alugar quadra</i></span></div>
               <div class="shot__hero">
                 <div class="shot__copy"><p class="shot__k">Arena com 4 quadras de areia</p><p class="shot__h">Seu fim de tarde tem quadra reservada.</p><span class="shot__cta">Agendar aula experimental</span></div>
@@ -318,15 +319,14 @@
         </div>
         <div class="proj__info">
           <span class="proj__num">01 — 06</span>
-          <p class="proj__tag">Arena de beach tennis</p>
-          <h3 class="proj__title">Solare Beach Tennis</h3>
-          <p class="proj__desc">Página ensolarada e cheia de energia, com grade de horários das turmas e reserva de quadra que já monta a mensagem para o WhatsApp.</p>
-          <ul class="proj__chips"><li>Horários com vagas</li><li>Reserva de quadra</li><li>Versão mobile</li></ul>
+          <p class="proj__tag">Beach tennis · 2 modelos</p>
+          <h3 class="proj__title">Solare &amp; SALTA</h3>
+          <p class="proj__desc">Duas propostas para arenas de beach tennis: a Solare, ensolarada e cheia de energia, e a SALTA, cinematográfica, com fotos grandes, jogos abertos e consulta de quadras e aulas.</p>
+          <ul class="proj__chips"><li>2 modelos para escolher</li><li>Horários com vagas</li><li>Reserva de quadra</li></ul>
           <div class="proj__actions">
-            <button aria-haspopup="dialog" class="btn btn--solid" data-project="solare" type="button">Ver detalhes</button>
-            <a class="proj__live" data-demo-link="solare" hidden="" rel="noopener noreferrer" target="_blank">Visitar site <i aria-hidden="true" class="ico ico--arrow-up-right-from-square"><svg aria-hidden="true" focusable="false" width="1em" height="1em"><use href="#ico-arrow-up-right-from-square"/></svg></i></a>
+            <button aria-haspopup="dialog" class="btn btn--solid" data-project="solare" type="button">Escolher modelo</button>
           </div>
-          <p class="proj__note">Prévia ilustrativa do conceito.</p>
+          <p class="proj__note">Clique para ver os dois modelos.</p>
         </div>
       </article>
 
@@ -474,11 +474,14 @@
 
 <!-- ============ MODAIS DOS PROJETOS ============ -->
 <div aria-hidden="true" aria-labelledby="project-title-solare" aria-modal="true" class="modal" id="project-solare" role="dialog">
-  <div class="modal__dialog">
+  <div class="modal__dialog modal__dialog--wide">
     <button aria-label="Fechar projeto" class="modal__close" type="button"><i aria-hidden="true" class="ico ico--xmark"><svg aria-hidden="true" focusable="false" width="0.75em" height="1em"><use href="#ico-xmark"/></svg></i></button>
-    <div class="modal__grid">
-      <div class="modal__preview">
-        <div class="browser"><div class="browser__bar"><span></span><span></span><span></span></div>
+    <p class="proj__tag">Arena de beach tennis</p>
+    <h3 class="modal__title" id="project-title-solare">Escolha o modelo que quer ver</h3>
+    <p class="text chooser__intro">Dois estilos diferentes para o mesmo tipo de negócio. Os dois mostram horários com vagas, aulas e reserva de quadra, com a mensagem para o WhatsApp já pronta.</p>
+    <div class="chooser">
+      <article class="choice choice--solare">
+        <div class="browser"><div class="browser__bar"><span></span><span></span><span></span><em data-demo-host="solare">solare-beach-tennis</em></div>
           <div class="shot shot--solare">
             <div class="shot__nav"><b>Solare</b><span><i>Aulas</i><i>Horários</i><i>Alugar quadra</i></span></div>
             <div class="shot__hero">
@@ -487,37 +490,45 @@
             </div>
           </div>
         </div>
-        <p class="small">Representação ilustrativa. Visite o site demonstrativo para ver a página completa.</p>
-        <div class="swatches">
-          <span aria-label="Areia" class="swatch" role="img" style="background: #F7EEDF" title="Areia"></span>
-          <span aria-label="Azul-marinho" class="swatch" role="img" style="background: #0D2B3A" title="Azul-marinho"></span>
-          <span aria-label="Verde-mar" class="swatch" role="img" style="background: #0B8A8F" title="Verde-mar"></span>
-          <span aria-label="Laranja pôr do sol" class="swatch" role="img" style="background: #FF7A3D" title="Laranja pôr do sol"></span>
+        <div class="choice__body">
+          <p class="choice__k">Modelo 1 · ensolarado</p>
+          <h4 class="choice__t">Solare Beach Tennis</h4>
+          <p class="text">Areia, azul-marinho e laranja do pôr do sol, com ilustrações próprias. Ideal para arena que quer passar alegria e mostrar tudo em uma página.</p>
+          <ul class="deliverables">
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Níveis de aula e planos com valores</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Grade de horários com vagas por turma</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Estrutura, localização e dúvidas frequentes</span></li>
+          </ul>
+          <div class="swatches"><span class="swatch" style="background: #F7EEDF" title="Areia"></span><span class="swatch" style="background: #0D2B3A" title="Azul-marinho"></span><span class="swatch" style="background: #0B8A8F" title="Verde-mar"></span><span class="swatch" style="background: #FF7A3D" title="Laranja pôr do sol"></span></div>
+          <a class="btn btn--solid choice__btn" data-demo-link="solare" hidden="" rel="noopener noreferrer" target="_blank">Ver o site da Solare ↗</a>
         </div>
-        <p class="small">Paleta do conceito visual demonstrativo.</p>
-      </div>
-      <div class="modal__info">
-        <p class="proj__tag">Arena de beach tennis</p>
-        <h3 class="modal__title" id="project-title-solare">Solare Beach Tennis</h3>
-        <p class="text">Página ensolarada e cheia de energia para uma arena fictícia, com aulas, aluguel de quadras e estrutura.</p>
-        <h4 class="modal__label">Objetivo do conceito</h4>
-        <p class="text">Mostrar como uma arena pode apresentar turmas, horários e valores de um jeito claro e facilitar o agendamento pelo WhatsApp.</p>
-        <h4 class="modal__label">Visual</h4>
-        <p class="text">Areia, azul-marinho e laranja do pôr do sol, com ilustração própria de quadra e botões grandes, fáceis de tocar no celular.</p>
-        <h4 class="modal__label">O que a demonstração tem</h4>
-        <ul class="deliverables">
-          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Níveis de aula e planos com valores</span></li>
-          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Grade de horários com vagas por turma</span></li>
-          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Reserva de quadra com mensagem pronta para o WhatsApp</span></li>
-          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Estrutura, localização e dúvidas frequentes</span></li>
-          <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Versão mobile completa</span></li>
-        </ul>
-        <div class="modal__ctas">
-          <a class="btn btn--ghost" data-demo-link="solare" hidden="" rel="noopener noreferrer" target="_blank">Visitar site publicado ↗</a>
-          <a class="btn btn--primary" data-close-modal="" href="#contato">Quero algo assim</a>
+      </article>
+      <article class="choice choice--salta">
+        <div class="browser"><div class="browser__bar"><span></span><span></span><span></span><em data-demo-host="salta">salta-beach-tennis</em></div>
+          <div class="shot shot--salta">
+            <img class="shot__foto" src="assets/salta-jogadora.webp" width="520" height="643" alt="" loading="lazy" decoding="async"/>
+            <div class="shot__nav"><b><svg viewBox="0 0 455 100" fill="currentColor" aria-label="SALTA" role="img"><path d="M0 100 14 75H74C79 75 82 72 82 68Q82 63 74 63H49C31 63 21 56 21 42C21 20 41 0 67 0H142L128 25H68C63 25 60 28 60 32Q60 37 68 37H94C111 37 121 44 121 58C121 81 101 100 75 100Z"/><path transform="translate(8 0)" d="M97 100 164 0H201L207 100H174L173 83H139L152 61H172L171 29L133 100Z"/><path transform="translate(8 0)" d="M211 100 245 0H280L255 73H301L283 100Z"/><path transform="translate(8 0)" d="M297 100 322 27H282L291 0H398L380 27H357L332 100Z"/><path transform="translate(248 0)" d="M97 100 164 0H201L207 100H174L173 83H139L152 61H172L171 29L133 100Z"/></svg></b><span><i>Jogos</i><i>Quadras</i><i>Aulas</i></span></div>
+            <div class="shot__copy"><p class="shot__k">Vila Velha, ES</p><p class="shot__h">Só mais <em>uma.</em></p><span class="shot__cta">Encontrar um jogo</span></div>
+          </div>
         </div>
-      </div>
+        <div class="choice__body">
+          <p class="choice__k">Modelo 2 · cinematográfico</p>
+          <h4 class="choice__t">SALTA Beach Tennis</h4>
+          <p class="text">Azul-petróleo, marfim e verde-limão, com fotos grandes e letras fortes. Ideal para arena que quer uma marca marcante e moderna.</p>
+          <ul class="deliverables">
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Jogos abertos por nível, dia e turno</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Fotos da arena que mudam do fim de tarde para a noite</span></li>
+            <li><i aria-hidden="true" class="ico ico--check"><svg aria-hidden="true" focusable="false" width="0.875em" height="1em"><use href="#ico-check"/></svg></i><span>Consulta de quadras e aulas com mensagem pronta</span></li>
+          </ul>
+          <div class="swatches"><span class="swatch" style="background: #082832" title="Azul-petróleo"></span><span class="swatch" style="background: #FFF9EC" title="Marfim"></span><span class="swatch" style="background: #D4FF00" title="Verde-limão"></span><span class="swatch" style="background: #C54B27" title="Terracota"></span></div>
+          <a class="btn btn--solid choice__btn" data-demo-link="salta" hidden="" rel="noopener noreferrer" target="_blank">Ver o site da SALTA ↗</a>
+        </div>
+      </article>
     </div>
+    <div class="modal__ctas chooser__ctas">
+      <a class="btn btn--primary" data-close-modal="" href="#contato">Quero um site assim para a minha arena</a>
+    </div>
+    <p class="small">Representações ilustrativas. Os dois negócios são fictícios.</p>
   </div>
 </div>
 
@@ -822,7 +833,7 @@
       <div class="faq__item rv"><button aria-controls="faq-panel-5" aria-expanded="false" class="faq__trigger" id="faq-trigger-5" type="button"><small>05</small><span>O que é domínio e eu preciso ter um?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-5" class="faq__panel" id="faq-panel-5" role="region"><div><p>Domínio é o endereço do site, como suaarena.com.br. Não é obrigatório para começar, mas passa mais confiança. O registro e a renovação são pagos à parte, e podemos ajudar a configurar se isso estiver no orçamento.</p></div></div></div>
       <div class="faq__item rv"><button aria-controls="faq-panel-6" aria-expanded="false" class="faq__trigger" id="faq-trigger-6" type="button"><small>06</small><span>Dá para colocar um botão de WhatsApp?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-6" class="faq__panel" id="faq-panel-6" role="region"><div><p>Sim. O botão abre uma conversa com o seu número, e a mensagem pode já ir escrita. Agendamento automático, sistemas de cadastro de clientes ou outras automações são avaliados e orçados à parte.</p></div></div></div>
       <div class="faq__item rv"><button aria-controls="faq-panel-7" aria-expanded="false" class="faq__trigger" id="faq-trigger-7" type="button"><small>07</small><span>Uma landing page garante mais vendas ou clientes?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-7" class="faq__panel" id="faq-panel-7" role="region"><div><p>Não. Uma boa página ajuda o cliente a entender o que você oferece e facilita o contato, mas o resultado também depende do seu serviço, do preço, da divulgação e de outros fatores. Não prometemos número de visitas, contatos ou vendas.</p></div></div></div>
-      <div class="faq__item rv"><button aria-controls="faq-panel-8" aria-expanded="false" class="faq__trigger" id="faq-trigger-8" type="button"><small>08</small><span>Os projetos do portfólio são de clientes reais?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-8" class="faq__panel" id="faq-panel-8" role="region"><div><p>Não. Solare Beach Tennis, Veio Marcenaria, Prumo Planejados, Serena Estética, Black Crown Barber Studio, VOLT Training Club e Mosco Torrefação são negócios fictícios, criados para mostrar estilos diferentes de página. Não representam clientes atendidos, resultados ou depoimentos reais.</p></div></div></div>    </div>
+      <div class="faq__item rv"><button aria-controls="faq-panel-8" aria-expanded="false" class="faq__trigger" id="faq-trigger-8" type="button"><small>08</small><span>Os projetos do portfólio são de clientes reais?</span><i aria-hidden="true" class="faq__icon"></i></button><div aria-labelledby="faq-trigger-8" class="faq__panel" id="faq-panel-8" role="region"><div><p>Não. Solare Beach Tennis, SALTA Beach Tennis, Veio Marcenaria, Prumo Planejados, Serena Estética, Black Crown Barber Studio, VOLT Training Club e Mosco Torrefação são negócios fictícios, criados para mostrar estilos diferentes de página. Não representam clientes atendidos, resultados ou depoimentos reais.</p></div></div></div>    </div>
   </div>
 </section>
 

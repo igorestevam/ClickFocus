@@ -10,6 +10,7 @@
   // (ex.: 'https://solare-beach-tennis.vercel.app/') e o botão "Visitar site" aparece sozinho.
   const DEMO_URLS = {
     solare: 'https://solare-beach-tennis.vercel.app',
+    salta: 'https://salta-beach-tennis.vercel.app',
     veio: 'https://marcenaria-veio.vercel.app',
     prumo: 'https://prumo-planejados.vercel.app'
   };
