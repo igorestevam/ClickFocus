@@ -32,6 +32,7 @@ A página demonstra na prática o conceito da marca — atenção onde importa:
 - **Comparador "Sem foco × Com foco"**: ilustração arrastável (mouse, toque ou teclado) com um negócio fictício.
 - **Serviços em bento** com mini-demonstrações animadas (layout, paleta, copy, responsividade, semântica e publicação).
 - **Portfólio em rolagem horizontal** fixada no desktop, cada projeto com as cores da própria marca; no celular vira uma lista vertical.
+- **Troca de acabamento da cozinha** no cartão Veio & Prumo: o visitante escolhe entre três acabamentos e pode levar a escolha para o pedido de orçamento (linha opcional e removível). Texturas em `assets/piloto/`, baixadas só perto do cartão ou ao abrir o modal.
 - **Prévia ao vivo** da mensagem que será aberta no WhatsApp enquanto o formulário é preenchido.
 - Respeita `prefers-reduced-motion`, funciona sem JavaScript (conteúdo visível) e mantém navegação por teclado.
 
