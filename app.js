@@ -109,7 +109,7 @@
     openWhats(el.dataset.wa, el);
   }));
 
-  /* Acabamentos: arraste (ou toque) e o ambiente inteiro troca de acabamento */
+  /* Acabamentos: arraste (ou toque) e a foto da cozinha troca de acabamento; o botão abre os armários */
   const fx = $('#acabamentos');
   if (fx) {
     const FIN = [
@@ -137,23 +137,17 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const G = window.gsap && !reduce ? window.gsap : null;
     const stage = $('#fx-stage');
-    const scene = $('#fx-scene');
-    const doors = $$('.fx-door', fx);
-    const panels = $$('.fx-pn', fx);
-    const parts = $$('.fx__p', fx);
+    const photo = $('#fx-photo');
     const sws = $$('.fx__sw', fx);
     const word = $('#fx-word');
     const nameEl = $('#fx-name');
     const hint = $('#fx-hint');
+    const openBtn = $('#fx-open');
+    const erro = $('#fx-erro');
     const acab = $('#acab');
-    const src = (kind, k) => 'assets/acabamentos/' + (kind === 'puxador' ? 'puxador-latao' : kind + '-' + k) + '.webp';
     let cur = 0;
-    let busy = false;
+    let aberta = false;
 
-    // pré-carrega as peças de todos os acabamentos para a troca não piscar
-    FIN.forEach(f => ['amostra', 'ripa'].forEach(kind => { const i = new Image(); i.src = src(kind, f.k); }));
-
-    const setVars = c => Object.keys(c).forEach(n => fx.style.setProperty('--fx-' + n, c[n]));
     const setText = (f, i) => {
       $('#fx-idx').textContent = String(i + 1).padStart(2, '0');
       $('#fx-desc').textContent = f.desc;
@@ -163,79 +157,95 @@
       const nav = sws[i].parentNode;
       if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: sws[i].offsetLeft - (nav.clientWidth - sws[i].offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
     };
-    const paint = (el, k) => el.setAttribute('fill', 'url(#tx-' + k + ')');
-    panels.forEach(p => paint(p, FIN[0].k));
-
-    // cada peça flutua no seu próprio ritmo
-    const floats = [];
-    const baseRot = [-14, 8, -6, -12, 16];
-    const startFloat = () => {
-      if (!G) return;
-      floats.forEach(t => t.kill()); floats.length = 0;
-      parts.forEach((p, i) => {
-        floats.push(G.to(p, { y: (i % 2 ? '+=' : '-=') + (8 + i * 3), rotation: baseRot[i] + (i % 2 ? 5 : -4), duration: 2.6 + i * .55, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
-      });
-    };
-    if (G) parts.forEach((p, i) => G.set(p, { rotation: baseRot[i] }));
-    startFloat();
-
     const hideHint = () => {
       if (!hint || hint.hidden) return;
       if (G) G.to(hint, { autoAlpha: 0, duration: .3, onComplete: () => { hint.hidden = true; } });
       else hint.hidden = true;
     };
 
-    // ---- Camadas para animar só com a GPU (fluido no celular) ----
-    // As portas saem do SVG e viram <div>s com a textura de fundo: girar uma div é só
-    // compor uma camada pronta, enquanto girar um <g> do SVG redesenha a cena inteira
-    // com as texturas a cada quadro.
-    const frame = document.createElement('div');
-    frame.className = 'fx__frame';
-    scene.parentNode.insertBefore(frame, scene);
-    frame.appendChild(scene);
-    const layer = document.createElement('div');
-    layer.className = 'fx__doors';
-    layer.setAttribute('aria-hidden', 'true');
-    frame.appendChild(layer);
-    const num = (el, a) => +el.getAttribute(a);
-    const pct = (v, total) => (v / total * 100) + '%';
-    const hDoors = doors.map(g => {
-      const rects = Array.from(g.querySelectorAll('rect'));
-      const b = rects[0];
-      const X = num(b, 'x'), Y = num(b, 'y'), W = num(b, 'width'), H = num(b, 'height');
-      const d = document.createElement('div');
-      d.className = 'fx__door';
-      Object.assign(d.style, { left: pct(X, 800), top: pct(Y, 600), width: pct(W, 800), height: pct(H, 600) });
-      d.dataset.x = X;
-      rects.forEach(r => {
-        const x = num(r, 'x'), y = num(r, 'y'), w = num(r, 'width'), h = num(r, 'height');
-        const c = document.createElement('i');
-        const cls = r.getAttribute('class') || '';
-        Object.assign(c.style, { left: pct(x - X, W), top: pct(y - Y, H), width: pct(w, W), height: pct(h, H) });
-        if (cls.includes('fx-pn')) { c.className = 'fx__tex'; c.style.setProperty('--x', x); c.style.setProperty('--y', y); }
-        else if (cls.includes('fx-sh')) c.className = 'fx__sh';
-        else if (cls.includes('fx-hd')) c.className = 'fx__hd';
-        else if (cls.includes('fx-cava')) c.className = 'fx__cava';
-        else { c.style.background = r.getAttribute('fill') || 'transparent'; c.style.opacity = r.getAttribute('fill-opacity') || 1; }
-        d.appendChild(c);
-      });
-      layer.appendChild(d);
-      g.remove();
-      return d;
-    });
-    // objetos do nicho ficam por cima das portas, numa segunda camada de SVG
-    const deco = scene.querySelector(':scope > g[aria-hidden="true"]');
-    if (deco) {
-      const top = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      top.setAttribute('viewBox', '0 0 800 600');
-      top.setAttribute('class', 'fx__top');
-      top.setAttribute('aria-hidden', 'true');
-      top.appendChild(deco);
-      frame.appendChild(top);
+    // ---- Foto da cozinha ----
+    // No celular em pé entra outro enquadramento (-v), renderizado para 4:5, e não um recorte.
+    const vertical = matchMedia('(max-width: 620px)');
+    const QUADROS = [1, 2, 3, 4];
+    const lado = () => (vertical.matches ? 'v' : 'h');
+    // AVIF se o navegador já escolheu AVIF no <picture>; senão, WebP.
+    const ext = () => (/\.webp$/.test(photo.querySelector('img').currentSrc) ? 'webp' : 'avif');
+    let tipo = '';
+    const foto = (k, op) => 'assets/cozinha/' + k + '-' + (op ? 'aberta' : 'fechada') + '-' + lado() + '.' + tipo;
+    const quadro = (k, n) => 'assets/cozinha/' + k + '-porta' + n + '-' + lado() + '.webp';
+    const cache = {};
+    const load = u => cache[u] || (cache[u] = new Promise((ok, no) => {
+      const i = new Image();
+      i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(u));
+      i.onerror = () => { delete cache[u]; no(new Error(u)); };
+      i.src = u;
+    }));
+    const put = (u, cls, x) => {
+      const i = new Image();
+      i.alt = 'Cozinha planejada em ' + FIN[cur].name.toLowerCase() + ', com os armários ' + (aberta ? 'abertos' : 'fechados');
+      i.draggable = false;
+      i.src = u;
+      if (cls) { i.className = cls; if (x) i.style.setProperty('--x', x); }
+      photo.appendChild(i);
+      const limpa = () => { while (photo.firstChild !== i) photo.firstChild.remove(); i.className = ''; };
+      if (cls && !reduce) i.addEventListener('animationend', limpa, { once: true });
+      else limpa();
+    };
+    const espera = ms => new Promise(r => setTimeout(r, ms));
+    let vez = 0;
+    let falhou = false;
+    // modo: 'troca' (acabamento, dir = lado de onde vem), 'porta' (abre ou fecha) ou '' (sem animação)
+    const show = async (modo, dir) => {
+      const eu = ++vez;
+      const k = FIN[cur].k;
+      const u = foto(k, aberta);
+      falhou = false;
+      erro.textContent = '';
+      try { await load(u); } catch (_) {
+        if (eu !== vez) return;
+        falhou = true;
+        erro.textContent = 'A foto não carregou. Toque de novo para tentar.';
+        return;
+      }
+      if (eu !== vez) return;
+      if (modo === 'porta' && !reduce) {
+        const qs = await Promise.all(QUADROS.map(n => load(quadro(k, n)))).catch(() => null);
+        if (eu !== vez) return;
+        if (qs) {
+          if (!aberta) qs.reverse();
+          for (const q of qs) { put(q, ''); await espera(80); if (eu !== vez) return; }
+          put(u, '');
+        } else put(u, 'is-fade');
+        return;
+      }
+      put(u, modo ? 'is-in' : '', dir > 0 ? '88%' : '12%');
+    };
+    // As outras fotos só são baixadas quando a seção está chegando na tela.
+    const prepara = () => {
+      if (navigator.connection && navigator.connection.saveData) return;
+      FIN.forEach(f => load(foto(f.k, aberta)).catch(() => {}));
+      preparaPortas();
+    };
+    const preparaPortas = () => {
+      if (navigator.connection && navigator.connection.saveData) return;
+      const k = FIN[cur].k;
+      load(foto(k, !aberta)).catch(() => {});
+      if (!reduce) QUADROS.forEach(n => load(quadro(k, n)).catch(() => {}));
+    };
+    let perto = false;
+    const chegou = () => { if (perto) return; perto = true; tipo = ext(); prepara(); };
+    const base = photo.querySelector('img');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        if (base.complete && base.currentSrc) chegou();
+        else { base.addEventListener('load', chegou, { once: true }); base.addEventListener('error', chegou, { once: true }); }
+      }, { rootMargin: '300px' });
+      io.observe(photo);
     }
-    const tex = k => 'url(assets/acabamentos/textura-' + k + '.webp)';
-    const paintDoor = (d, k) => d.style.setProperty('--tx', tex(k));
-    hDoors.forEach(d => paintDoor(d, FIN[0].k));
+    vertical.addEventListener('change', () => { if (photo.querySelector('picture')) return; show(''); });
+
     // fundo da seção: uma camada com a cor nova aparece por cima (só opacidade)
     const bgNext = document.createElement('div');
     bgNext.className = 'fx__bgnext';
@@ -243,51 +253,45 @@
     fx.insertBefore(bgNext, fx.firstChild);
     const setColors = c => Object.keys(c).forEach(n => { if (n !== 'bg') fx.style.setProperty('--fx-' + n, c[n]); });
 
+    let tl = null;
     const go = (to, dir) => {
       const n = (to + FIN.length) % FIN.length;
-      if (n === cur || busy) return;
+      if (n === cur) { if (falhou) show('troca', dir || 1); return; }
       dir = dir || (n > cur ? 1 : -1);
       const f = FIN[n];
+      if (!tipo) tipo = ext();
       cur = n;
       if (acab) { acab.value = f.name; acab.dispatchEvent(new Event('change', { bubbles: true })); }
       hideHint();
       setText(f, n);
+      setColors(f.c);
+      show('troca', dir);
+      preparaPortas();
 
       if (!G) {
-        setVars(f.c); hDoors.forEach(d => paintDoor(d, f.k));
+        fx.style.setProperty('--fx-bg', f.c.bg);
         word.textContent = f.word; nameEl.textContent = f.name;
-        parts.forEach(p => { p.src = src(p.dataset.kind, f.k); });
         return;
       }
-      busy = true;
-      floats.forEach(t => t.kill());
-      const tl = G.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: () => { busy = false; startFloat(); } });
-      // o universo inteiro muda junto: fundo (camada por cima), texto, parede, piso e puxadores (transição de CSS)
-      setColors(f.c);
+      if (tl) tl.progress(1); // quem troca rápido não espera a animação anterior
       bgNext.style.backgroundColor = f.c.bg;
-      tl.fromTo(bgNext, { opacity: 0 }, { opacity: 1, duration: .9 }, 0)
-        .add(() => { fx.style.setProperty('--fx-bg', f.c.bg); G.set(bgNext, { opacity: 0 }); }, .9);
-      // palavra gigante e nome deslizam na direção do gesto
-      tl.to([word, nameEl], { xPercent: -24 * dir, autoAlpha: 0, duration: .35, ease: 'power2.in' }, 0)
-        .add(() => { word.textContent = f.word; nameEl.textContent = f.name; })
-        .fromTo([word, nameEl], { xPercent: 24 * dir }, { xPercent: 0, autoAlpha: 1, duration: .6, ease: 'power3.out', stagger: .05 });
-      // portas giram uma a uma, em onda, no sentido do arraste
-      const order = hDoors.slice().sort((a, b) => (a.dataset.x - b.dataset.x) * dir);
-      order.forEach((d, i) => {
-        const t0 = .05 + i * .045;
-        tl.to(d, { scaleX: 0, duration: .22, ease: 'power2.in' }, t0)
-          .add(() => paintDoor(d, f.k), t0 + .22)
-          .to(d, { scaleX: 1, duration: .32, ease: 'power2.out' }, t0 + .22);
-      });
-      // peças flutuantes saem por um lado e as novas entram pelo outro
-      parts.forEach((p, i) => {
-        const r = baseRot[i];
-        const t0 = i * .04;
-        tl.to(p, { x: -220 * dir, y: (i % 2 ? -40 : 40), rotation: r - 60 * dir, autoAlpha: 0, duration: .45, ease: 'power2.in' }, t0)
-          .add(() => { p.src = src(p.dataset.kind, f.k); }, t0 + .45)
-          .fromTo(p, { x: 220 * dir, y: (i % 2 ? 40 : -40), rotation: r + 60 * dir }, { x: 0, y: 0, rotation: r, autoAlpha: 1, duration: .8, ease: 'back.out(1.4)' }, t0 + .45);
-      });
+      tl = G.timeline({ onComplete: () => { tl = null; } });
+      tl.fromTo(bgNext, { opacity: 0 }, { opacity: 1, duration: .8, ease: 'power3.inOut' }, 0)
+        .add(() => { fx.style.setProperty('--fx-bg', f.c.bg); G.set(bgNext, { opacity: 0 }); }, .8)
+        // palavra gigante e nome deslizam na direção do gesto
+        .to([word, nameEl], { xPercent: -24 * dir, autoAlpha: 0, duration: .3, ease: 'power2.in' }, 0)
+        .add(() => { word.textContent = f.word; nameEl.textContent = f.name; }, .3)
+        .fromTo([word, nameEl], { xPercent: 24 * dir }, { xPercent: 0, autoAlpha: 1, duration: .5, ease: 'power3.out', stagger: .05, immediateRender: false }, .3);
     };
+
+    openBtn.hidden = false;
+    openBtn.addEventListener('click', () => {
+      if (!tipo) tipo = ext();
+      if (!falhou) aberta = !aberta;
+      openBtn.textContent = aberta ? 'Fechar os armários' : 'Abrir os armários';
+      hideHint();
+      show('porta');
+    });
 
     sws.forEach(s => s.addEventListener('click', () => go(+s.dataset.i)));
     $$('.fx__arrow', fx).forEach(b => b.addEventListener('click', () => go(cur + +b.dataset.go, +b.dataset.go)));
@@ -311,12 +315,12 @@
         horiz = Math.abs(dx) > Math.abs(dy);
         if (horiz) { try { stage.setPointerCapture(pid); } catch (_) {} stage.classList.add('is-drag'); }
       }
-      if (horiz && G) G.set(frame, { x: dx * .18 });
+      if (horiz && G) G.set(photo, { x: dx * .18 });
     });
     const end = e => {
       if (x0 === null || e.pointerId !== pid) return;
       const was = horiz; x0 = null; stage.classList.remove('is-drag');
-      if (G) G.to(frame, { x: 0, duration: .5, ease: 'power3.out' });
+      if (G) G.to(photo, { x: 0, duration: .5, ease: 'power3.out' });
       if (was && Math.abs(dx) > 50) { const d = dx < 0 ? 1 : -1; go(cur + d, d); }
     };
     stage.addEventListener('pointerup', end);

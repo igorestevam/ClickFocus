@@ -125,86 +125,34 @@
       </div>
 
       <div class="fx__stage" id="fx-stage">
-        <div class="fx__parts" aria-hidden="true">
-          <img class="fx__p fx__p--1" data-kind="amostra" src="assets/acabamentos/amostra-carvalho.webp" alt="" width="360" height="250">
-          <img class="fx__p fx__p--2" data-kind="ripa" src="assets/acabamentos/ripa-carvalho.webp" alt="" width="124" height="500">
-          <img class="fx__p fx__p--3" data-kind="puxador" src="assets/acabamentos/puxador-latao.webp" alt="" width="408" height="82">
-          <img class="fx__p fx__p--4" data-kind="ripa" src="assets/acabamentos/ripa-carvalho.webp" alt="" width="124" height="500">
-          <img class="fx__p fx__p--5" data-kind="amostra" src="assets/acabamentos/amostra-carvalho.webp" alt="" width="360" height="250">
+        <div class="fx__photo" id="fx-photo">
+          <picture>
+            <source type="image/avif" media="(max-width: 620px)" srcset="assets/cozinha/carvalho-fechada-v.avif">
+            <source type="image/webp" media="(max-width: 620px)" srcset="assets/cozinha/carvalho-fechada-v.webp">
+            <source type="image/avif" srcset="assets/cozinha/carvalho-fechada-h.avif">
+            <img src="assets/cozinha/carvalho-fechada-h.webp" alt="Cozinha planejada em carvalho natural, com os armários fechados" width="1440" height="960" loading="lazy" decoding="async" draggable="false">
+          </picture>
         </div>
-        <svg class="fx__scene" id="fx-scene" viewBox="0 0 800 600" role="img" aria-labelledby="fx-scene-t">
-          <title id="fx-scene-t">Ilustração de uma cozinha planejada com torre quente, armários superiores, nicho aberto, bancada e gaveteiro</title>
-          <defs>
-            <pattern id="tx-carvalho" patternUnits="userSpaceOnUse" width="800" height="608"><image href="assets/acabamentos/textura-carvalho.webp" width="800" height="608" preserveAspectRatio="none"/></pattern>
-            <pattern id="tx-freijo" patternUnits="userSpaceOnUse" width="800" height="608"><image href="assets/acabamentos/textura-freijo.webp" width="800" height="608" preserveAspectRatio="none"/></pattern>
-            <pattern id="tx-nogueira" patternUnits="userSpaceOnUse" width="800" height="608"><image href="assets/acabamentos/textura-nogueira.webp" width="800" height="608" preserveAspectRatio="none"/></pattern>
-            <pattern id="tx-laca" patternUnits="userSpaceOnUse" width="800" height="608"><image href="assets/acabamentos/textura-laca.webp" width="800" height="608" preserveAspectRatio="none"/></pattern>
-            <pattern id="tx-grafite" patternUnits="userSpaceOnUse" width="800" height="608"><image href="assets/acabamentos/textura-grafite.webp" width="800" height="608" preserveAspectRatio="none"/></pattern>
-            <linearGradient id="fx-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
-            <linearGradient id="fx-led" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE7B8" stop-opacity="0"/></linearGradient>
-            <linearGradient id="fx-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2c"/><stop offset=".55" stop-color="#0d0d0e"/><stop offset="1" stop-color="#1d1d1f"/></linearGradient>
-            <linearGradient id="fx-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFAF7"/><stop offset="1" stop-color="#DAD6CE"/></linearGradient>
-          </defs>
-          <rect class="fx-wall" x="0" y="0" width="800" height="560"/>
-          <rect class="fx-floor" x="0" y="548" width="800" height="52"/>
-          <!-- luz do LED sob os aéreos -->
-          <rect x="216" y="232" width="544" height="120" fill="url(#fx-led)"/>
-
-          <!-- torre quente -->
-          <g class="fx-door"><rect class="fx-pn" x="40" y="40" width="160" height="176" rx="2"/><rect class="fx-sh" x="40" y="40" width="160" height="176" rx="2"/><rect class="fx-hd" x="186" y="150" width="4" height="56" rx="2"/></g>
-          <rect x="40" y="222" width="160" height="110" rx="2" fill="url(#fx-glass)"/>
-          <rect class="fx-hd" x="56" y="234" width="128" height="4" rx="2"/>
-          <rect x="70" y="252" width="100" height="62" rx="3" fill="none" stroke="#fff" stroke-opacity=".14"/>
-          <g class="fx-door"><rect class="fx-pn" x="40" y="338" width="160" height="202" rx="2"/><rect class="fx-sh" x="40" y="338" width="160" height="202" rx="2"/><rect class="fx-hd" x="186" y="350" width="4" height="56" rx="2"/></g>
-
-          <!-- aéreos -->
-          <g class="fx-door"><rect class="fx-pn" x="216" y="40" width="132" height="190" rx="2"/><rect class="fx-sh" x="216" y="40" width="132" height="190" rx="2"/><rect class="fx-hd" x="334" y="168" width="4" height="50" rx="2"/></g>
-          <g class="fx-door"><rect class="fx-pn" x="354" y="40" width="132" height="190" rx="2"/><rect class="fx-sh" x="354" y="40" width="132" height="190" rx="2"/><rect class="fx-hd" x="364" y="168" width="4" height="50" rx="2"/></g>
-          <g class="fx-door"><rect class="fx-pn" x="492" y="40" width="132" height="190" rx="2"/><rect class="fx-sh" x="492" y="40" width="132" height="190" rx="2"/><rect class="fx-hd" x="610" y="168" width="4" height="50" rx="2"/></g>
-          <!-- nicho aberto -->
-          <g class="fx-door"><rect class="fx-pn" x="630" y="40" width="130" height="190" rx="2"/><rect x="640" y="50" width="110" height="170" fill="#000" fill-opacity=".38"/><rect class="fx-pn" x="640" y="132" width="110" height="8"/></g>
-          <g aria-hidden="true">
-            <rect x="652" y="98" width="18" height="34" rx="3" fill="#EDE7DC"/><rect x="674" y="106" width="16" height="26" rx="3" fill="#C9BBA4"/>
-            <path d="M716 132c-2-14 2-26 6-34M722 132c4-12 10-20 18-24M719 132c-8-8-14-12-22-12" stroke="#5E7B53" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <rect x="708" y="124" width="26" height="8" rx="2" fill="#B9A587"/>
-            <rect x="656" y="188" width="44" height="32" rx="4" fill="#E9E4DA"/><rect x="706" y="198" width="30" height="22" rx="4" fill="#CFC6B6"/>
-          </g>
-
-          <!-- bancada, cooktop e objetos -->
-          <rect x="210" y="352" width="556" height="16" rx="1" fill="url(#fx-top)"/>
-          <rect x="420" y="348" width="128" height="5" rx="1.5" fill="#141414"/>
-          <rect x="262" y="300" width="58" height="52" rx="4" fill="#C3AF92" opacity=".9"/>
-          <circle cx="291" cy="314" r="5" fill="#fff" opacity=".25"/>
-          <path d="M650 352v-30c0-8 6-14 14-14s14 6 14 14v30z" fill="#E8E3D9"/>
-          <path d="M664 308c0-18-6-30-14-40M664 308c2-20 10-34 20-42M664 308c-6-14-16-22-26-24" stroke="#5E7B53" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-          <!-- gaveteiro -->
-          <g class="fx-door"><rect class="fx-pn" x="216" y="374" width="140" height="50" rx="2"/><rect class="fx-sh" x="216" y="374" width="140" height="50" rx="2"/><rect class="fx-cava" x="216" y="374" width="140" height="5"/></g>
-          <g class="fx-door"><rect class="fx-pn" x="216" y="430" width="140" height="52" rx="2"/><rect class="fx-sh" x="216" y="430" width="140" height="52" rx="2"/><rect class="fx-cava" x="216" y="430" width="140" height="5"/></g>
-          <g class="fx-door"><rect class="fx-pn" x="216" y="488" width="140" height="52" rx="2"/><rect class="fx-sh" x="216" y="488" width="140" height="52" rx="2"/><rect class="fx-cava" x="216" y="488" width="140" height="5"/></g>
-          <!-- portas inferiores -->
-          <g class="fx-door"><rect class="fx-pn" x="362" y="374" width="196" height="166" rx="2"/><rect class="fx-sh" x="362" y="374" width="196" height="166" rx="2"/><rect class="fx-cava" x="362" y="374" width="196" height="5"/></g>
-          <g class="fx-door"><rect class="fx-pn" x="564" y="374" width="196" height="166" rx="2"/><rect class="fx-sh" x="564" y="374" width="196" height="166" rx="2"/><rect class="fx-cava" x="564" y="374" width="196" height="5"/></g>
-          <rect class="fx-plinth" x="40" y="540" width="720" height="8"/>
-        </svg>
         <button class="fx__arrow fx__arrow--prev" type="button" data-go="-1" aria-label="Acabamento anterior"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
         <button class="fx__arrow fx__arrow--next" type="button" data-go="1" aria-label="Próximo acabamento"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         <p class="fx__hint" id="fx-hint" aria-hidden="true"><i class="fa-solid fa-hand-pointer"></i> Arraste para os lados</p>
+        <button class="fx__open" id="fx-open" type="button" hidden>Abrir os armários</button>
+        <p class="fx__erro" id="fx-erro" role="status"></p>
       </div>
 
       <div class="fx__nav" role="group" aria-label="Escolher acabamento">
-        <button class="fx__sw is-on" type="button" data-i="0" aria-pressed="true"><i style="--sw:url(assets/acabamentos/textura-carvalho.webp)"></i><span>Carvalho</span></button>
-        <button class="fx__sw" type="button" data-i="1" aria-pressed="false"><i style="--sw:url(assets/acabamentos/textura-freijo.webp)"></i><span>Freijó</span></button>
-        <button class="fx__sw" type="button" data-i="2" aria-pressed="false"><i style="--sw:url(assets/acabamentos/textura-nogueira.webp)"></i><span>Nogueira</span></button>
-        <button class="fx__sw" type="button" data-i="3" aria-pressed="false"><i style="--sw:url(assets/acabamentos/textura-laca.webp)"></i><span>Laca off-white</span></button>
-        <button class="fx__sw" type="button" data-i="4" aria-pressed="false"><i style="--sw:url(assets/acabamentos/textura-grafite.webp)"></i><span>Grafite</span></button>
+        <button class="fx__sw is-on" type="button" data-i="0" aria-pressed="true"><i style="--sw:url(assets/cozinha/amostra-carvalho.webp)"></i><span>Carvalho</span></button>
+        <button class="fx__sw" type="button" data-i="1" aria-pressed="false"><i style="--sw:url(assets/cozinha/amostra-freijo.webp)"></i><span>Freijó</span></button>
+        <button class="fx__sw" type="button" data-i="2" aria-pressed="false"><i style="--sw:url(assets/cozinha/amostra-nogueira.webp)"></i><span>Nogueira</span></button>
+        <button class="fx__sw" type="button" data-i="3" aria-pressed="false"><i style="--sw:url(assets/cozinha/amostra-laca.webp)"></i><span>Laca off-white</span></button>
+        <button class="fx__sw" type="button" data-i="4" aria-pressed="false"><i style="--sw:url(assets/cozinha/amostra-grafite.webp)"></i><span>Grafite</span></button>
       </div>
 
       <div class="fx__body">
         <p class="fx__desc" id="fx-desc">Madeira clara e acolhedora. Amplia a cozinha e fica linda com tampo branco e metais dourados.</p>
         <p class="fx__match"><b>Combina com</b> <span id="fx-match">tampo branco, piso claro e latão</span></p>
         <button class="btn btn--wa btn--lg" type="button" id="fx-cta"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span id="fx-cta-t">Quero minha cozinha em Carvalho</span></button>
-        <p class="fx__note">Ilustração para comparar tons. Na visita você escolhe com as amostras reais na mão.</p>
+        <p class="fx__note">Imagem ilustrativa para comparar tons. Na visita você escolhe com as amostras reais na mão.</p>
       </div>
     </div>
   </section>
